@@ -1381,324 +1381,69 @@ aside.sidebar .side-head,aside.sidebar .side-rule,aside.sidebar .side-foot,aside
   fixSpinePerRow();
 })();
 </script>
-  <!-- ===== FIX GÁY SÁCH ĐÈ NHAU (ĐÈ LÊN ĐOẠN CŨ) ===== -->
-<style>
-@media (max-width: 768px) {
-  #case.spines .row {
-    display: flex !important;
-    align-items: flex-end !important;
-    justify-content: flex-start !important;
-    gap: 1px !important;
-    padding: 12px 2px 14px !important;
-    min-height: 180px !important;
-    overflow-x: auto !important;
-    -webkit-overflow-scrolling: touch !important;
-    flex-wrap: nowrap !important;
-  }
-  #case.spines .bk {
-    --ws: clamp(22px, 10vw, 50px) !important;
-    --H: 170px !important;
-    width: var(--ws) !important;
-    flex: 0 0 auto !important;
-    margin: 0 !important;
-    position: relative !important;
-    transform: none !important;
-  }
-  #case.spines .bk .fv { display: none !important; }
-  #case.spines .bk .fs {
-    transform: translateZ(0) !important;
-    width: var(--ws) !important;
-    position: absolute !important;
-    top: 0 !important;
-    left: 0 !important;
-  }
-  #case.spines .bk .cub { transform: none !important; }
-  #case.spines .bk .tt { font-size: 10px !important; }
-  #case.spines .bk .ft { font-size: 8px !important; }
-  #case.spines .bk .no { font-size: 10px !important; margin: 4px 0 !important; }
-  #case.spines .bk::after { display: none !important; }
-  /* Vô hiệu hóa mọi transform gây đè */
-  #case.spines .bk.on, #case.spines .bk:hover, #case.spines .bk:focus-visible {
-    --o: 0 !important;
-    transform: none !important;
-  }
-}
-</style>
-
-<script>
+  <script>
 (function(){
-  // Vô hiệu hoá các hàm chia hàng cũ nếu đã tồn tại
-  window.fixSpineMobile = function(){};
-  window.fixSpinePerRow = function(){};
-  window.fixSpineRows = function(){};
-
-  function layoutSpines(){
-    if (!window.matchMedia("(max-width: 768px)").matches) return;
+  function relayoutSpines(){
+    if(!window.matchMedia("(max-width:768px)").matches) return;
     var c = document.getElementById("case");
-    if (!c || !c.classList.contains("spines")) return;
+    if(!c || !c.classList.contains("spines")) return;
 
-    // Nếu đã chia hàng đúng (mỗi cuốn width nhỏ) thì thôi
-    var rows = c.querySelectorAll(".row");
-    if (!rows.length) return;
+    c.querySelectorAll(".row").forEach(function(row){
+      row.style.cssText = "display:flex;align-items:flex-end;justify-content:flex-start;gap:0;padding:10px 2px 12px;min-height:180px;overflow-x:auto;flex-wrap:nowrap;";
 
-    // Gom toàn bộ .bk lại
-    var all = [];
-    rows.forEach(function(r){ r.querySelectorAll(".bk").forEach(function(bk){ all.push(bk); }); });
-    rows.forEach(function(r){ r.remove(); });
+      var x = 0;
+      row.querySelectorAll(".bk").forEach(function(bk){
+        // Tắt mọi hiệu ứng 3D gây đè
+        bk.style.setProperty("transform","none","important");
+        bk.style.setProperty("perspective","none","important");
+        bk.style.setProperty("margin","0","important");
+        bk.style.setProperty("position","absolute","important");
+        bk.style.setProperty("left", x + "px","important");
+        bk.style.setProperty("bottom","0","important");
+        bk.style.setProperty("--H","170px","important");
 
-    var maxPerRow = 8;
-    if (window.innerWidth < 400) maxPerRow = 6;
-    if (window.innerWidth < 360) maxPerRow = 5;
+        // Ẩn mặt bìa 3D
+        var fv = bk.querySelector(".fv"); if(fv) fv.style.setProperty("display","none","important");
+        var cub = bk.querySelector(".cub"); if(cub) cub.style.setProperty("transform","none","important");
+        var fs = bk.querySelector(".fs");
+        if(fs){
+          fs.style.setProperty("position","absolute","important");
+          fs.style.setProperty("top","0","important");
+          fs.style.setProperty("left","0","important");
+          fs.style.setProperty("transform","none","important");
+        }
 
-    for (var i = 0; i < all.length; i += maxPerRow) {
-      var row = document.createElement("div");
-      row.className = "row";
-      all.slice(i, i + maxPerRow).forEach(function(bk){
-        bk.style.removeProperty("width");
-        bk.style.removeProperty("--fs");
-        bk.style.removeProperty("transform");
-        row.appendChild(bk);
+        // Đo chiều rộng thực tế của gáy (từ --ws hoặc width)
+        var w = parseFloat(getComputedStyle(bk).getPropertyValue("--ws"));
+        if(!w || isNaN(w)) w = bk.offsetWidth || 40;
+        // Đặt chiều rộng cố định cho khung chứa
+        bk.style.setProperty("width", w + "px","important");
+        x += w;
       });
-      c.appendChild(row);
-    }
+      // Đặt chiều rộng hàng bằng tổng chiều rộng các gáy
+      row.style.setProperty("width", x + "px","important");
+      row.style.setProperty("min-width", x + "px","important");
+    });
   }
 
-  // Ghi đè observer cũ bằng observer mới (tự ngắt cái trước đó nếu còn)
-  if (window.__spineObs) {
-    try { window.__spineObs.disconnect(); } catch(e){}
-  }
+  // Ngắt observer cũ nếu có
+  if(window.__spineObs) try{ window.__spineObs.disconnect(); }catch(e){}
+
   var mo = new MutationObserver(function(){
-    clearTimeout(window.__spineLayoutT);
-    window.__spineLayoutT = setTimeout(layoutSpines, 50);
+    clearTimeout(window.__spineT);
+    window.__spineT = setTimeout(relayoutSpines, 60);
   });
-  var caseEl = document.getElementById("case");
-  if (caseEl) {
-    mo.observe(caseEl, {childList: true});
+  var el = document.getElementById("case");
+  if(el){
+    mo.observe(el, {childList:true, subtree:true});
     window.__spineObs = mo;
   }
-  window.addEventListener("resize", layoutSpines);
-  layoutSpines();
+  window.addEventListener("resize", relayoutSpines);
+  window.addEventListener("load", relayoutSpines);
+  relayoutSpines();
 })();
-</script>
-  <!-- ===== FIX GÁY SÁCH SÁT NHAU (DÁN ĐÈ, KHÔNG CẦN XOÁ) ===== -->
-<style>
-@media (max-width: 768px) {
-  #case.spines .row {
-    display: flex !important;
-    align-items: flex-end !important;
-    justify-content: flex-start !important;
-    gap: 0 !important;
-    padding: 12px 2px 14px !important;
-    min-height: 180px !important;
-    overflow-x: auto !important;
-    -webkit-overflow-scrolling: touch !important;
-    flex-wrap: nowrap !important;
-  }
-  #case.spines .bk {
-    --H: 170px !important;
-    width: auto !important;
-    flex: 0 0 auto !important;
-    margin: 0 !important;
-    position: relative !important;
-    transform: none !important;
-    box-shadow: none !important;
-  }
-  #case.spines .bk .cub {
-    transform: none !important;
-  }
-  #case.spines .bk .fs {
-    position: absolute !important;
-    top: 0 !important;
-    left: 0 !important;
-    width: 100% !important;
-    height: 100% !important;
-    transform: translateZ(0) !important;
-    border-right: 1px solid rgba(0,0,0,.45) !important;
-  }
-  #case.spines .bk .fv {
-    display: none !important;
-  }
-  #case.spines .bk::after {
-    display: block !important;
-    left: 0 !important;
-    right: 0 !important;
-    bottom: -6px !important;
-    height: 10px !important;
-    opacity: .35 !important;
-  }
-  #case.spines .bk.on,
-  #case.spines .bk:hover,
-  #case.spines .bk:focus-visible {
-    --o: 0 !important;
-    transform: none !important;
-  }
-}
-</style>
+</script>  
 
-<script>
-(function () {
-  window.fixSpineMobile = function(){};
-  window.fixSpinePerRow = function(){};
-  window.fixSpineRows = function(){};
-
-  function layoutSpines() {
-    if (!window.matchMedia("(max-width: 768px)").matches) return;
-    var c = document.getElementById("case");
-    if (!c || !c.classList.contains("spines")) return;
-
-    var rows = c.querySelectorAll(".row");
-    if (!rows.length) return;
-
-    var all = [];
-    rows.forEach(function (r) {
-      r.querySelectorAll(".bk").forEach(function (bk) { all.push(bk); });
-    });
-    rows.forEach(function (r) { r.remove(); });
-
-    var maxPerRow = 7;
-    if (window.innerWidth < 400) maxPerRow = 6;
-    if (window.innerWidth < 360) maxPerRow = 5;
-
-    for (var i = 0; i < all.length; i += maxPerRow) {
-      var row = document.createElement("div");
-      row.className = "row";
-      all.slice(i, i + maxPerRow).forEach(function (bk) {
-        bk.style.removeProperty("width");
-        bk.style.removeProperty("--fs");
-        bk.style.removeProperty("transform");
-        row.appendChild(bk);
-      });
-      c.appendChild(row);
-    }
-  }
-
-  if (window.__spineObs) {
-    try { window.__spineObs.disconnect(); } catch (e) {}
-  }
-  var mo = new MutationObserver(function () {
-    clearTimeout(window.__spineLayoutT);
-    window.__spineLayoutT = setTimeout(layoutSpines, 50);
-  });
-  var caseEl = document.getElementById("case");
-  if (caseEl) {
-    mo.observe(caseEl, { childList: true });
-    window.__spineObs = mo;
-  }
-  window.addEventListener("resize", layoutSpines);
-  layoutSpines();
-})();
-</script>
-  <!-- ===== FIX GÁY SÁCH HIỆN LẠI + SÁT NHAU ===== -->
-<style>
-@media (max-width: 768px) {
-  #case.spines .row {
-    display: flex !important;
-    align-items: flex-end !important;
-    justify-content: flex-start !important;
-    gap: 0 !important;
-    padding: 12px 2px 14px !important;
-    min-height: 180px !important;
-    overflow-x: auto !important;
-    -webkit-overflow-scrolling: touch !important;
-    flex-wrap: nowrap !important;
-  }
-  #case.spines .bk {
-    --H: 170px !important;
-    /* Giữ lại chiều rộng gáy tự nhiên như desktop, không ép về 0 */
-    width: var(--ws, 40px) !important;
-    min-width: 22px !important;
-    max-width: 50px !important;
-    flex: 0 0 auto !important;
-    margin: 0 !important;
-    position: relative !important;
-    transform: none !important;
-    box-shadow: none !important;
-  }
-  #case.spines .bk .cub {
-    transform: none !important;
-  }
-  #case.spines .bk .fs {
-    position: absolute !important;
-    top: 0 !important;
-    left: 0 !important;
-    width: 100% !important;
-    height: 100% !important;
-    transform: translateZ(0) !important;
-    border-right: 1px solid rgba(0,0,0,.45) !important;
-  }
-  #case.spines .bk .fv {
-    display: none !important;
-  }
-  #case.spines .bk::after {
-    display: block !important;
-    left: 0 !important;
-    right: 0 !important;
-    bottom: -6px !important;
-    height: 10px !important;
-    opacity: .35 !important;
-  }
-  #case.spines .bk.on,
-  #case.spines .bk:hover,
-  #case.spines .bk:focus-visible {
-    --o: 0 !important;
-    transform: none !important;
-  }
-}
-</style>
-
-<script>
-(function () {
-  window.fixSpineMobile = function(){};
-  window.fixSpinePerRow = function(){};
-  window.fixSpineRows = function(){};
-
-  function layoutSpines() {
-    if (!window.matchMedia("(max-width: 768px)").matches) return;
-    var c = document.getElementById("case");
-    if (!c || !c.classList.contains("spines")) return;
-
-    var rows = c.querySelectorAll(".row");
-    if (!rows.length) return;
-
-    var all = [];
-    rows.forEach(function (r) {
-      r.querySelectorAll(".bk").forEach(function (bk) { all.push(bk); });
-    });
-    rows.forEach(function (r) { r.remove(); });
-
-    var maxPerRow = 8;
-    if (window.innerWidth < 400) maxPerRow = 7;
-    if (window.innerWidth < 360) maxPerRow = 6;
-
-    for (var i = 0; i < all.length; i += maxPerRow) {
-      var row = document.createElement("div");
-      row.className = "row";
-      all.slice(i, i + maxPerRow).forEach(function (bk) {
-        // KHÔNG xoá --ws nữa, để CSS gốc tự tính chiều rộng
-        bk.style.removeProperty("width");
-        bk.style.removeProperty("transform");
-        row.appendChild(bk);
-      });
-      c.appendChild(row);
-    }
-  }
-
-  if (window.__spineObs) {
-    try { window.__spineObs.disconnect(); } catch (e) {}
-  }
-  var mo = new MutationObserver(function () {
-    clearTimeout(window.__spineLayoutT);
-    window.__spineLayoutT = setTimeout(layoutSpines, 50);
-  });
-  var caseEl = document.getElementById("case");
-  if (caseEl) {
-    mo.observe(caseEl, { childList: true });
-    window.__spineObs = mo;
-  }
-  window.addEventListener("resize", layoutSpines);
-  layoutSpines();
-})();
-</script>
 </body>
   
 </html>
