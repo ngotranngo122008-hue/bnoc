@@ -1687,6 +1687,30 @@ aside.sidebar #auditOpen { display: none !important; }
   }
 })();
 </script>
+  <script>
+(function(){
+  function fixPerRow(){
+    if(!window.matchMedia("(max-width:768px)").matches)return;
+    var c=document.getElementById("case");
+    if(!c)return;
+    // Nếu đang ở chế độ Bìa sách (grid 2 cột), không can thiệp
+    if(c.querySelector(".row.cover-row"))return;
+    // Chế độ Gáy sách: chia lại 10 cuốn/hàng
+    var all=[];c.querySelectorAll(".bk").forEach(function(bk){all.push(bk)});
+    c.innerHTML="";
+    var maxPerRow=7;
+    for(var i=0;i<all.length;i+=maxPerRow){
+      var row=document.createElement("div");row.className="row";
+      all.slice(i,i+maxPerRow).forEach(function(bk){row.appendChild(bk)});
+      c.appendChild(row);
+    }
+  }
+  var mo=new MutationObserver(function(){clearTimeout(window.__prT);window.__prT=setTimeout(fixPerRow,50)});
+  var el=document.getElementById("case");if(el)mo.observe(el,{childList:true,subtree:true});
+  window.addEventListener("resize",fixPerRow);
+  fixPerRow();
+})();
+</script>
 </body>
   
 </html>
