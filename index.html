@@ -1668,43 +1668,69 @@ header .tools #q.open {
   #case .row.cover-row { margin-top: 0 !important; padding-top: 2px !important; }
 }
 </style>
-   <script>
+ <script>
 (function(){
-  function fixSpineRows(){
+  // Chỉ can thiệp trên điện thoại
+  function fixSpinePerRow(){
     if (!window.matchMedia("(max-width: 768px)").matches) return;
     var c = document.getElementById("case");
     if (!c || !c.classList.contains("spines")) return;
 
+    // Thu nhỏ padding 2 bên để chứa được nhiều sách hơn
+    c.style.setProperty("--pad", "4px");
+
     var rows = c.querySelectorAll(".row");
-    if (rows.length <= 1) return;
+    if (!rows.length) return;
 
-    // Gộp tất cả các .bk từ mọi .row vào row đầu tiên
-    var firstRow = rows[0];
-    for (var i = 1; i < rows.length; i++) {
-      var bks = rows[i].querySelectorAll(".bk");
-      bks.forEach(function(bk){
-        firstRow.appendChild(bk);
+    // Gom tất cả .bk lại thành 1 danh sách
+    var all = [];
+    rows.forEach(function(r){
+      r.querySelectorAll(".bk").forEach(function(bk){ all.push(bk); });
+    });
+
+    // Xoá hết row cũ
+    rows.forEach(function(r){ r.remove(); });
+
+    // Tính số cuốn tối đa mỗi hàng dựa trên chiều rộng màn hình
+    var maxPerRow = 8; // Có thể tăng lên 10 nếu muốn dày hơn
+    if (window.innerWidth < 400) maxPerRow = 7;
+    if (window.innerWidth < 360) maxPerRow = 6;
+
+    // Chia lại thành các hàng
+    for (var i = 0; i < all.length; i += maxPerRow){
+      var row = document.createElement("div");
+      row.className = "row";
+      row.style.display = "flex";
+      row.style.flexWrap = "nowrap";
+      row.style.justifyContent = "flex-start";
+      row.style.alignItems = "flex-end";
+      row.style.gap = "2px";
+      row.style.padding = "10px 4px 12px";
+      row.style.minHeight = "170px";
+      row.style.overflowX = "auto";
+      row.style.webkitOverflowScrolling = "touch";
+
+      var slice = all.slice(i, i + maxPerRow);
+      slice.forEach(function(bk){
+        // Thu nhỏ chiều rộng gáy để vừa nhiều cuốn hơn
+        bk.style.width = "calc(var(--ws) * 0.65)";
+        bk.style.setProperty("--fs", "10px");
+        row.appendChild(bk);
       });
-      rows[i].remove();
+      c.appendChild(row);
     }
-
-    // Cho row đầu cuộn ngang thay vì dồn giữa
-    firstRow.style.display = "flex";
-    firstRow.style.flexWrap = "nowrap";
-    firstRow.style.justifyContent = "flex-start";
-    firstRow.style.overflowX = "auto";
-    firstRow.style.webkitOverflowScrolling = "touch";
-    firstRow.style.paddingLeft = "4px";
-    firstRow.style.paddingRight = "4px";
-    firstRow.style.gap = "2px";
   }
 
-  // Quan sát thay đổi trong #case để tự động gộp lại mỗi khi render
-  var mo = new MutationObserver(fixSpineRows);
+  // Tự động chạy lại mỗi khi kệ sách thay đổi (lọc, render lại...)
+  var mo = new MutationObserver(function(){
+    // Tránh vòng lặp vô hạn: chỉ chạy khi thực sự cần
+    clearTimeout(window.__spineFixT);
+    window.__spineFixT = setTimeout(fixSpinePerRow, 30);
+  });
   var caseEl = document.getElementById("case");
-  if (caseEl) mo.observe(caseEl, {childList: true, subtree: true});
-  window.addEventListener("resize", fixSpineRows);
-  fixSpineRows();
+  if (caseEl) mo.observe(caseEl, {childList: true});
+  window.addEventListener("resize", fixSpinePerRow);
+  fixSpinePerRow();
 })();
 </script>
 </body>
