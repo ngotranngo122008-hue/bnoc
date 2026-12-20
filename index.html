@@ -1563,5 +1563,109 @@ aside.sidebar #auditOpen { display: none !important; }
 })();
 </script>
 <!-- ====== KẾT THÚC ====== -->
+  <!-- ====== HOTFIX GIAO DIỆN ĐIỆN THOẠI V4 ====== -->
+<style>
+/* 1. Fix nút kính lúp bị mất icon */
+header .tools #q::before,
+header .tools #q::after {
+  content: "🔍" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 1.15rem !important;
+  color: var(--gold-hi) !important;
+  pointer-events: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+header .tools #q.open::before,
+header .tools #q.open::after {
+  display: none !important;
+  content: none !important;
+}
+header .tools #q {
+  border: 1px solid var(--edge) !important;
+  background: var(--card, rgba(19,23,34,.92)) !important;
+  color: transparent !important;
+  font-size: 0 !important;
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+}
+header .tools #q.open {
+  color: var(--ivory) !important;
+  font-size: .82rem !important;
+  width: 160px !important;
+  border-radius: 10px !important;
+  padding: 6px 10px !important;
+  text-align: left !important;
+  overflow: visible !important;
+}
+
+/* 2. Fix bộ lọc 1 hàng, không rớt dòng, không cắt chữ */
+#filterBar {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  gap: 5px !important;
+  margin: 4px 0 6px !important;
+  padding: 2px 0 4px !important;
+  scrollbar-width: none !important;
+  width: 100% !important;
+}
+#filterBar::-webkit-scrollbar { display: none !important; }
+#filterBar .statusfilter {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  gap: 5px !important;
+  margin: 0 !important;
+  flex: 0 0 auto !important;
+}
+#filterBar .statusfilter button,
+#filterBar .seg button {
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+  padding: 5px 10px !important;
+  font-size: .7rem !important;
+}
+#filterBar .seg {
+  flex: 0 0 auto !important;
+  margin-left: 0 !important;
+  display: flex !important;
+  border-radius: 999px !important;
+}
+
+/* 3. Fix triệt để chữ Tập 1 / Trạng thái / 100% dưới tiêu đề sách */
+.cap em,
+.cap .stat,
+.cap span + em,
+.cap .stat .pctv {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.cap {
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 6px 2px 0 !important;
+  gap: 0 !important;
+}
+.cap b { font-size: .86rem !important; }
+.cap span { font-size: .68rem !important; }
+
+/* 4. Nút Gáy/Bìa gọn lại, không bị tràn khỏi màn hình */
+@media (max-width: 768px) {
+  .seg button { padding: 5px 9px !important; font-size: .68rem !important; }
+  #case .row.cover-row { margin-top: 0 !important; padding-top: 2px !important; }
+}
+</style>
 </body>
 </html>
