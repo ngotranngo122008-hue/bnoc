@@ -530,21 +530,7 @@ header,main,body.sidebar-collapsed header,body.sidebar-collapsed main{margin-lef
 .cap em, .cap .stat { display: none !important; }
 .cap { min-height: 44px !important; height: auto !important; padding-top: 4px !important; }
 
-/* Thanh công cụ nổi (ẩn/hiện) + nút backup lên đây */
-#floatingBar {
-  position: fixed; right: 12px; bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-  z-index: 45; display: flex; flex-direction: column; gap: 6px; align-items: flex-end;
-}
-#floatingBar .ft-btn {
-  width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--gold);
-  background: var(--card, rgba(19,23,34,.9)); color: var(--gold-hi); font-size: 1rem;
-  display: flex; align-items: center; justify-content: center; cursor: pointer;
-  box-shadow: 0 6px 18px rgba(0,0,0,.35); backdrop-filter: blur(8px);
-}
-#floatingBar .ft-btn.ft-main { background: var(--gold); color: var(--btnink, #120e07); font-size: 1.5rem; width: 46px; height: 46px; }
-#floatingBar .ft-group { display: flex; flex-direction: column; gap: 6px; transition: opacity .2s, transform .2s; }
-#floatingBar.collapsed .ft-group { opacity: 0; pointer-events: none; transform: translateY(10px) scale(.9); }
-#storageNotice + .storage-actions, .storage-actions { display: none !important; }
+
 
 /* Trình đọc kiểu Apple Books + ẩn/hiện toolbar */
 #reader .rbar {
@@ -1442,10 +1428,6 @@ $("#coverRemove").onclick=()=>{imgData="";coverRemoved=true;coverUrlTouched=fals
   #reader .rbar-toggle { position: absolute !important; top: calc(env(safe-area-inset-top,0px) + 8px) !important; right: 10px !important; z-index: 16 !important; width: 36px !important; height: 36px !important; border-radius: 50% !important; background: rgba(0,0,0,.45) !important; color: #fff !important; border: 1px solid rgba(255,255,255,.3) !important; font-size: 1.05rem !important; cursor: pointer !important; display: flex !important; align-items: center !important; justify-content: center !important; }
   #reader.rbar-open .rbar-toggle { opacity: 0 !important; pointer-events: none !important; }
 
-  /* Nút backup nổi */
-  #floatingBackup { position: fixed; right: 12px; bottom: calc(16px + env(safe-area-inset-bottom,0px)); z-index: 50; display: flex; flex-direction: column; gap: 8px; }
-  #floatingBackup button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--gold); background: var(--card, rgba(19,23,34,.92)); color: var(--gold-hi); font-size: 1.1rem; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.35); display: flex; align-items: center; justify-content: center; backdrop-filter: blur(8px); }
-  #floatingBackup button:hover { background: rgba(185,140,74,.2); }
 </style>
 
 <script>
@@ -1507,6 +1489,68 @@ $("#coverRemove").onclick=()=>{imgData="";coverRemoved=true;coverUrlTouched=fals
       if (!reader.hidden) reader.classList.remove("rbar-open");
     });
     obs.observe(reader, {attributes:true, attributeFilter:["hidden"]});
+  }
+})();
+</script>
+  <script>
+(function(){
+  // 1. Ẩn hàng nút backup cũ trong main
+  var oldRow = document.querySelector(".storage-actions");
+  if (oldRow) oldRow.style.display = "none";
+
+  // 2. Header 1 hàng trên mobile: bnook trái, search phải, ẩn select thể loại
+  if (window.matchMedia("(max-width:768px)").matches) {
+    var header = document.querySelector("header");
+    var logo = header && header.querySelector(".logo");
+    var tools = header && header.querySelector(".tools");
+    var q = document.getElementById("q");
+    var g = document.getElementById("g");
+    if (header) {
+      header.style.cssText += "display:flex!important;align-items:center!important;gap:8px!important;padding:8px 10px!important;flex-wrap:nowrap!important;min-height:0!important;";
+    }
+    if (logo) {
+      logo.style.cssText += "font-size:1.5rem!important;margin-right:0!important;flex:0 0 auto!important;line-height:1!important;";
+    }
+    if (tools) {
+      tools.style.cssText += "flex:1 1 auto!important;width:auto!important;margin-left:auto!important;display:flex!important;align-items:center!important;gap:6px!important;flex-wrap:nowrap!important;";
+    }
+    if (q) {
+      q.style.cssText += "flex:1 1 auto!important;width:auto!important;max-width:none!important;min-width:0!important;padding:6px 10px!important;font-size:.78rem!important;border-radius:10px!important;";
+    }
+    if (g) g.style.display = "none";
+  }
+
+  // 3. Tạo 2 nút backup mới trong sidebar
+  var sidebar = document.querySelector("aside.sidebar");
+  var oldExport = document.getElementById("exportBackup");
+  var oldImport = document.getElementById("importBackupFile");
+  if (sidebar && oldExport && oldImport && !document.getElementById("sideExport")) {
+    var btnExp = document.createElement("button");
+    btnExp.id = "sideExport";
+    btnExp.type = "button";
+    btnExp.className = "side-item side-action";
+    btnExp.title = "Xuất backup";
+    btnExp.setAttribute("aria-label", "Xuất backup");
+    btnExp.innerHTML = '<span class="side-glyph">⬇</span>';
+    btnExp.onclick = function(){ oldExport.click(); };
+
+    var btnImp = document.createElement("button");
+    btnImp.id = "sideImport";
+    btnImp.type = "button";
+    btnImp.className = "side-item side-action";
+    btnImp.title = "Phục hồi backup";
+    btnImp.setAttribute("aria-label", "Phục hồi backup");
+    btnImp.innerHTML = '<span class="side-glyph">⬆</span>';
+    btnImp.onclick = function(){ oldImport.click(); };
+
+    var addBtn = sidebar.querySelector("#add");
+    if (addBtn) {
+      sidebar.insertBefore(btnExp, addBtn);
+      sidebar.insertBefore(btnImp, addBtn);
+    } else {
+      sidebar.appendChild(btnExp);
+      sidebar.appendChild(btnImp);
+    }
   }
 })();
 </script>
