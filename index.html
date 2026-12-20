@@ -1434,5 +1434,81 @@ $("#coverRemove").onclick=()=>{imgData="";coverRemoved=true;coverUrlTouched=fals
   applyTh();
 })();
 </script>
+  <style>
+  /* Ẩn hoàn toàn thanh công cụ đọc mặc định */
+  #reader .rbar { transform: translateY(-100%) !important; opacity: 0 !important; pointer-events: none !important; position: absolute !important; top: env(safe-area-inset-top,0px) !important; left: 0 !important; right: 0 !important; z-index: 15 !important; background: rgba(250,246,238,.94) !important; transition: transform .24s, opacity .18s !important; }
+  #reader.rbar-open .rbar { transform: none !important; opacity: 1 !important; pointer-events: auto !important; }
+  #reader[data-th="night"] .rbar { background: rgba(14,18,26,.94) !important; }
+  #reader .rbar-toggle { position: absolute !important; top: calc(env(safe-area-inset-top,0px) + 8px) !important; right: 10px !important; z-index: 16 !important; width: 36px !important; height: 36px !important; border-radius: 50% !important; background: rgba(0,0,0,.45) !important; color: #fff !important; border: 1px solid rgba(255,255,255,.3) !important; font-size: 1.05rem !important; cursor: pointer !important; display: flex !important; align-items: center !important; justify-content: center !important; }
+  #reader.rbar-open .rbar-toggle { opacity: 0 !important; pointer-events: none !important; }
+
+  /* Nút backup nổi */
+  #floatingBackup { position: fixed; right: 12px; bottom: calc(16px + env(safe-area-inset-bottom,0px)); z-index: 50; display: flex; flex-direction: column; gap: 8px; }
+  #floatingBackup button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--gold); background: var(--card, rgba(19,23,34,.92)); color: var(--gold-hi); font-size: 1.1rem; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.35); display: flex; align-items: center; justify-content: center; backdrop-filter: blur(8px); }
+  #floatingBackup button:hover { background: rgba(185,140,74,.2); }
+</style>
+
+<script>
+(function(){
+  // 1. Bỏ hoàn toàn mục Tiếp tục đọc / Đọc gần đây / Sách ngẫu nhiên
+  var home = document.getElementById("home");
+  if (home) home.remove();
+  // Đảm bảo renderHome không vẽ lại nữa
+  window.renderHome = function(){};
+
+  // 2. Tạo nút backup nổi (Xuất / Nhập) nếu chưa có
+  if (!document.getElementById("floatingBackup")) {
+    var oldExport = document.getElementById("exportBackup");
+    var oldImport = document.getElementById("importBackupFile");
+    if (oldExport && oldImport) {
+      // Ẩn hàng nút cũ
+      var oldRow = document.querySelector(".storage-actions");
+      if (oldRow) oldRow.style.display = "none";
+
+      var wrap = document.createElement("div");
+      wrap.id = "floatingBackup";
+      wrap.innerHTML =
+        '<button type="button" id="fbExport" title="Xuất backup">⬇</button>' +
+        '<button type="button" id="fbImport" title="Phục hồi backup">⬆</button>';
+      document.body.appendChild(wrap);
+
+      wrap.querySelector("#fbExport").onclick = function(){ oldExport.click(); };
+      wrap.querySelector("#fbImport").onclick = function(){ oldImport.click(); };
+    }
+  }
+
+  // 3. Tạo nút ☰ và vùng chạm mép trên cho trình đọc
+  var reader = document.getElementById("reader");
+  if (reader && !document.getElementById("rbarToggle")) {
+    var tog = document.createElement("button");
+    tog.id = "rbarToggle";
+    tog.className = "rbar-toggle";
+    tog.type = "button";
+    tog.setAttribute("aria-label", "Hiện/ẩn thanh công cụ đọc");
+    tog.textContent = "☰";
+    reader.appendChild(tog);
+    tog.onclick = function(){ reader.classList.toggle("rbar-open"); };
+
+    var trig = document.createElement("div");
+    trig.className = "rbar-trigger";
+    trig.style.cssText = "position:absolute;top:env(safe-area-inset-top,0px);left:0;right:0;height:24px;z-index:14;background:transparent;";
+    reader.insertBefore(trig, reader.firstChild);
+    trig.addEventListener("pointerdown", function(){ reader.classList.add("rbar-open"); }, {passive:true});
+
+    // Chạm vào vùng đọc thì ẩn toolbar
+    reader.addEventListener("pointerdown", function(e){
+      if (!reader.classList.contains("rbar-open")) return;
+      if (e.target.closest(".rbar") || e.target.closest("#rbarToggle")) return;
+      reader.classList.remove("rbar-open");
+    }, true);
+
+    // Mặc định ẩn khi mở reader
+    var obs = new MutationObserver(function(){
+      if (!reader.hidden) reader.classList.remove("rbar-open");
+    });
+    obs.observe(reader, {attributes:true, attributeFilter:["hidden"]});
+  }
+})();
+</script>
 </body>
 </html>
