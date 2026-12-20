@@ -1205,5 +1205,182 @@ $("#form").img.addEventListener("input",()=>{
 });
 $("#coverRemove").onclick=()=>{imgData="";coverRemoved=true;coverUrlTouched=false;$("#form").img.value="";showCoverPreview("");setCoverStatus("Ảnh bìa sẽ được gỡ khi bấm Lưu.")};
 </script>
+  <!-- =====================================================================
+     TẤT CẢ CÁC ĐOẠN SỬA GIAO DIỆN ĐIỆN THOẠI (GỘP THÀNH 1 KHỐI)
+     Dán vào ngay trước </body>
+     ===================================================================== -->
+<style>
+/* 1. HEADER: bnook to bên trái + kính lúp bên phải */
+@media (max-width: 768px) {
+  header{display:flex!important;align-items:center!important;gap:8px!important;padding:8px 12px 8px 64px!important;flex-wrap:nowrap!important;min-height:0!important}
+  header .logo{font-size:1.9rem!important;font-weight:600!important;margin-right:0!important;flex:0 0 auto!important;line-height:1!important}
+  header .tools{flex:1 1 auto!important;width:auto!important;margin-left:auto!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:6px!important;flex-wrap:nowrap!important}
+  header .tools #q{flex:0 0 auto!important;width:38px!important;height:38px!important;padding:0!important;font-size:0!important;border-radius:50%!important;background:var(--card,rgba(19,23,34,.92))!important;border:1px solid var(--edge)!important;color:transparent!important;cursor:pointer!important;position:relative!important;overflow:hidden!important;transition:width .25s,border-radius .25s,padding .25s!important}
+  header .tools #q::before{content:"🔍"!important;position:absolute!important;inset:0!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:1.1rem!important;color:var(--gold-hi)!important;pointer-events:none!important}
+  header .tools #q.open{width:160px!important;padding:6px 10px!important;font-size:.8rem!important;border-radius:10px!important;color:var(--ivory)!important;text-align:left!important;overflow:visible!important}
+  header .tools #q.open::before{display:none!important}
+  header .tools #g{display:none!important}
+}
+
+/* 2. Dòng "Kệ sách của tôi..." nhỏ + 1 dòng */
+@media (max-width: 768px) {
+  #count,p.count,.count{font-size:.65rem!important;line-height:1.2!important;margin:2px 0 4px 2px!important;opacity:.8!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%!important;display:block!important}
+}
+
+/* 3. Bộ lọc + nút Gáy/Bìa gộp 1 hàng, không cắt chữ */
+@media (max-width: 768px) {
+  #filterBar{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch!important;gap:6px!important;margin:4px 0 8px!important;padding:2px 0 6px!important;width:100%!important;scrollbar-width:none!important}
+  #filterBar::-webkit-scrollbar{display:none!important}
+  #filterBar .statusfilter{display:flex!important;flex-wrap:nowrap!important;gap:6px!important;margin:0!important;flex:0 0 auto!important}
+  #filterBar .statusfilter button,#filterBar .seg button{flex:0 0 auto!important;white-space:nowrap!important;padding:5px 10px!important;font-size:.68rem!important;min-width:auto!important;overflow:visible!important}
+  #filterBar .seg{flex:0 0 auto!important;margin-left:0!important;display:flex!important;border-radius:999px!important}
+}
+
+/* 4. Bỏ "Tập X" + trạng thái + % dưới tiêu đề sách */
+@media (max-width: 768px) {
+  .cap em,.cap .stat,.cap span+em,.cap .stat .pctv{display:none!important;visibility:hidden!important;height:0!important;overflow:hidden!important;margin:0!important;padding:0!important}
+  .cap{min-height:0!important;height:auto!important;padding:4px 2px 0!important;gap:0!important}
+  .cap b{font-size:.86rem!important}
+  .cap span{font-size:.68rem!important}
+}
+
+/* 5. Kệ bìa sách 2 cột + kệ gáy sách gọn */
+@media (max-width: 768px) {
+  main{padding:6px 10px calc(70px + env(safe-area-inset-bottom,0px))!important}
+  .home,.qcard,.frieze,.storage-actions{display:none!important}
+  #case .row.cover-row{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px 8px!important;padding:4px 0 8px!important}
+  #case .row.cover-row .book{width:100%!important}
+  #case .row.cover-row .cover{width:100%!important;aspect-ratio:2/3!important}
+  #case.spines .row{justify-content:flex-start!important;padding-left:4px!important;padding-right:4px!important;gap:2px!important;min-height:170px!important;overflow-x:auto!important}
+  #case.spines .bk{--fs:10px!important}
+}
+
+/* 6. Chi tiết sách: bottom sheet gọn */
+@media (max-width: 768px) {
+  .overlay{padding:0!important;align-items:flex-end!important}
+  .overlay .glass{width:100vw!important;max-width:100vw!important;max-height:90dvh!important;border-radius:18px 18px 0 0!important;padding:14px 14px calc(18px + env(safe-area-inset-bottom,0px))!important}
+  .detail{display:flex!important;flex-direction:column!important;gap:10px!important}
+  .detail .cover{width:96px!important;margin:0 auto!important}
+  .detail h2{font-size:1.25rem!important;text-align:center!important}
+  .detail .by{text-align:center!important;font-size:.8rem!important}
+  .detail .meta{justify-content:center!important;gap:6px!important;font-size:.7rem!important}
+  .statusrow{justify-content:center!important}
+  #detailActions,.actions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:7px!important}
+  #detailActions .btn,.actions .btn{width:100%!important;padding:8px 6px!important;font-size:.76rem!important}
+  #detailActions #edit,#detailActions #read{grid-column:1/-1!important}
+}
+
+/* 7. Sticky notes 2 cột */
+@media (max-width: 768px) {
+  #nstickyLayer{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;padding:8px!important}
+  .sn{width:100%!important;min-height:140px!important}
+  .nboard-add{width:44px!important;height:44px!important;bottom:calc(64px + env(safe-area-inset-bottom,0px))!important}
+}
+
+/* 8. Sidebar trượt + nút mở/đóng */
+aside.sidebar{position:fixed!important;top:0!important;left:0!important;bottom:0!important;width:260px!important;max-width:80vw!important;height:100vh!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:6px!important;padding:20px 12px!important;background:linear-gradient(180deg,var(--hdr),var(--bg2))!important;border-right:1px solid var(--edge)!important;box-shadow:8px 0 30px rgba(0,0,0,.35)!important;transform:translateX(-100%)!important;transition:transform .28s cubic-bezier(.22,1,.36,1)!important;z-index:999!important;overflow-y:auto!important;justify-content:flex-start!important}
+aside.sidebar.open{transform:none!important}
+aside.sidebar .side-label{display:inline!important;font-family:var(--serif)!important;font-size:.98rem!important;letter-spacing:.02em!important;color:inherit!important}
+aside.sidebar .side-item,aside.sidebar .side-add{width:100%!important;height:46px!important;min-height:46px!important;padding:0 12px!important;justify-content:flex-start!important;gap:12px!important;border-radius:8px!important;display:flex!important;align-items:center!important}
+aside.sidebar .side-glyph{font-size:1.3rem!important;width:24px!important;text-align:center!important}
+aside.sidebar .side-head,aside.sidebar .side-rule,aside.sidebar .side-foot,aside.sidebar .side-toggle,aside.sidebar .side-spacer,aside.sidebar #auditOpen{display:none!important}
+
+#sidebarOpen{position:fixed!important;top:10px!important;left:10px!important;z-index:1001!important;width:42px!important;height:42px!important;border-radius:50%!important;border:1px solid var(--gold)!important;background:var(--card,rgba(19,23,34,.92))!important;color:var(--gold-hi)!important;font-size:1.2rem!important;cursor:pointer!important;box-shadow:0 4px 16px rgba(0,0,0,.35)!important;display:flex!important;align-items:center!important;justify-content:center!important}
+#sidebarOpen.open{display:none!important}
+#sidebarOverlay{position:fixed!important;inset:0!important;background:rgba(0,0,0,.45)!important;z-index:998!important;display:none!important}
+#sidebarOverlay.open{display:block!important}
+#sidebarClose{width:34px!important;height:34px!important;border-radius:50%!important;border:1px solid var(--edge)!important;background:transparent!important;color:var(--muted)!important;font-size:1.25rem!important;cursor:pointer!important;align-self:flex-end!important;display:flex!important;align-items:center!important;justify-content:center!important;margin-bottom:4px!important}
+
+/* 9. Trình đọc EPUB kiểu Apple Books + toolbar tàng hình */
+#reader .rbar{position:absolute!important;top:env(safe-area-inset-top,0px)!important;left:0!important;right:0!important;z-index:15!important;background:rgba(250,246,238,.94)!important;backdrop-filter:blur(14px)!important;transform:translateY(-100%)!important;opacity:0!important;pointer-events:none!important;transition:transform .24s cubic-bezier(.22,1,.36,1),opacity .18s!important}
+#reader.rbar-open .rbar{transform:none!important;opacity:1!important;pointer-events:auto!important}
+#reader[data-th="night"] .rbar{background:rgba(14,18,26,.94)!important}
+#reader[data-th="gray"] .rbar{background:rgba(52,56,64,.94)!important}
+#reader .rbar-toggle{position:absolute!important;top:calc(env(safe-area-inset-top,0px) + 8px)!important;right:10px!important;z-index:16!important;width:36px!important;height:36px!important;border-radius:50%!important;background:rgba(0,0,0,.42)!important;color:#fff!important;border:1px solid rgba(255,255,255,.28)!important;font-size:1.05rem!important;cursor:pointer!important;backdrop-filter:blur(8px)!important;display:flex!important;align-items:center!important;justify-content:center!important}
+#reader.rbar-open .rbar-toggle{opacity:0!important;pointer-events:none!important}
+#reader .rbar-trigger{position:absolute!important;top:env(safe-area-inset-top,0px)!important;left:0!important;right:0!important;height:24px!important;z-index:14!important;background:transparent!important}
+#reader .rmain{padding:0!important;overflow:hidden!important}
+#viewer{width:100%!important;max-width:100vw!important;overflow-x:hidden!important}
+#reader .rnav{display:none!important}
+#reader .rfoot{background:rgba(250,246,238,.94)!important}
+#reader[data-th="night"] .rfoot{background:rgba(14,18,26,.94)!important}
+#reader[data-th="gray"] .rfoot{background:rgba(52,56,64,.94)!important}
+#reader .rdrawer{width:100vw!important;z-index:25!important}
+</style>
+
+<script>
+(function(){
+  // 1. Gom bộ lọc + Gáy/Bìa vào 1 hàng
+  var sf=document.getElementById("sfilter"),seg=document.querySelector(".seg");
+  if(sf&&seg&&!document.getElementById("filterBar")){
+    var bar=document.createElement("div");bar.id="filterBar";
+    sf.parentNode.insertBefore(bar,sf);bar.appendChild(sf);bar.appendChild(seg);
+  }
+  // 2. Ẩn hàng backup cũ
+  var oldRow=document.querySelector(".storage-actions");
+  if(oldRow)oldRow.style.display="none";
+
+  // 3. Sidebar trượt + nút mở/đóng + chữ + nút backup
+  var sidebar=document.querySelector("aside.sidebar");
+  if(sidebar&&!document.getElementById("sidebarOpen")){
+    var openBtn=document.createElement("button");openBtn.id="sidebarOpen";openBtn.type="button";openBtn.setAttribute("aria-label","Mở thanh công cụ");openBtn.innerHTML="☰";document.body.appendChild(openBtn);
+    var overlay=document.createElement("div");overlay.id="sidebarOverlay";document.body.appendChild(overlay);
+    var closeBtn=document.createElement("button");closeBtn.id="sidebarClose";closeBtn.type="button";closeBtn.setAttribute("aria-label","Đóng thanh công cụ");closeBtn.innerHTML="×";sidebar.insertBefore(closeBtn,sidebar.firstChild);
+    function openSidebar(){sidebar.classList.add("open");overlay.classList.add("open");openBtn.classList.add("open")}
+    function closeSidebar(){sidebar.classList.remove("open");overlay.classList.remove("open");openBtn.classList.remove("open")}
+    openBtn.onclick=openSidebar;closeBtn.onclick=closeSidebar;overlay.onclick=closeSidebar;
+    var labels={s:"Kệ sách",q:"Review",j:"Nhật ký đọc",n:"Ghi chú"};
+    sidebar.querySelectorAll(".tab").forEach(function(btn){var t=btn.dataset.t;if(labels[t]&&!btn.querySelector(".side-label")){var sp=document.createElement("span");sp.className="side-label";sp.textContent=labels[t];btn.appendChild(sp)}});
+    ["bgOpen","theme","add"].forEach(function(id){var el=sidebar.querySelector("#"+id);if(el&&!el.querySelector(".side-label")){var txt=id==="bgOpen"?"Ảnh nền":id==="theme"?"Giao diện":"Thêm sách";var sp=document.createElement("span");sp.className="side-label";sp.textContent=txt;el.appendChild(sp)}});
+    var oldExport=document.getElementById("exportBackup"),oldImport=document.getElementById("importBackupFile");
+    if(oldExport&&oldImport&&!document.getElementById("sideExport")){
+      var btnExp=document.createElement("button");btnExp.id="sideExport";btnExp.type="button";btnExp.className="side-item side-action";btnExp.innerHTML='<span class="side-glyph">⬇</span><span class="side-label">Xuất backup</span>';btnExp.onclick=function(){oldExport.click()};
+      var btnImp=document.createElement("button");btnImp.id="sideImport";btnImp.type="button";btnImp.className="side-item side-action";btnImp.innerHTML='<span class="side-glyph">⬆</span><span class="side-label">Phục hồi backup</span>';btnImp.onclick=function(){oldImport.click()};
+      var addBtn=sidebar.querySelector("#add");if(addBtn){sidebar.insertBefore(btnExp,addBtn);sidebar.insertBefore(btnImp,addBtn)}else{sidebar.appendChild(btnExp);sidebar.appendChild(btnImp)}
+    }
+  }
+
+  // 4. Ô tìm kiếm thu gọn thành kính lúp
+  var qInput=document.getElementById("q");
+  if(qInput&&!qInput.dataset.lupBound){
+    qInput.dataset.lupBound="1";qInput.type="text";
+    qInput.onclick=function(){if(!qInput.classList.contains("open")){qInput.classList.add("open");setTimeout(function(){qInput.focus()},60)}};
+    qInput.addEventListener("blur",function(){if(!qInput.value.trim())qInput.classList.remove("open")});
+  }
+
+  // 5. Toolbar đọc tàng hình + nút ☰
+  var reader=document.getElementById("reader");
+  if(reader&&!document.getElementById("rbarToggle")){
+    var tog=document.createElement("button");tog.id="rbarToggle";tog.className="rbar-toggle";tog.type="button";tog.setAttribute("aria-label","Hiện/ẩn thanh công cụ đọc");tog.textContent="☰";reader.appendChild(tog);tog.onclick=function(){reader.classList.toggle("rbar-open")};
+    var trig=document.createElement("div");trig.className="rbar-trigger";reader.insertBefore(trig,reader.firstChild);
+    trig.addEventListener("pointerdown",function(){reader.classList.add("rbar-open")},{passive:true});
+    reader.addEventListener("pointerdown",function(e){if(!reader.classList.contains("rbar-open"))return;if(e.target.closest(".rbar")||e.target.closest("#rbarToggle"))return;reader.classList.remove("rbar-open")},true);
+    var obs=new MutationObserver(function(){if(!reader.hidden)reader.classList.remove("rbar-open")});
+    obs.observe(reader,{attributes:true,attributeFilter:["hidden"]});
+  }
+
+  // 6. Chia lại kệ gáy sách trên mobile — tối đa 8 cuốn/hàng
+  function fixSpinePerRow(){
+    if(!window.matchMedia("(max-width:768px)").matches)return;
+    var c=document.getElementById("case");if(!c||!c.classList.contains("spines"))return;
+    c.style.setProperty("--pad","4px");
+    var rows=c.querySelectorAll(".row");if(!rows.length)return;
+    var all=[];rows.forEach(function(r){r.querySelectorAll(".bk").forEach(function(bk){all.push(bk)})});
+    rows.forEach(function(r){r.remove()});
+    var maxPerRow=8;if(window.innerWidth<400)maxPerRow=7;if(window.innerWidth<360)maxPerRow=6;
+    for(var i=0;i<all.length;i+=maxPerRow){
+      var row=document.createElement("div");row.className="row";
+      row.style.display="flex";row.style.flexWrap="nowrap";row.style.justifyContent="flex-start";row.style.alignItems="flex-end";row.style.gap="2px";row.style.padding="10px 4px 12px";row.style.minHeight="170px";row.style.overflowX="auto";row.style.webkitOverflowScrolling="touch";
+      all.slice(i,i+maxPerRow).forEach(function(bk){bk.style.width="calc(var(--ws) * 0.65)";bk.style.setProperty("--fs","10px");row.appendChild(bk)});
+      c.appendChild(row);
+    }
+  }
+  var mo=new MutationObserver(function(){clearTimeout(window.__spineFixT);window.__spineFixT=setTimeout(fixSpinePerRow,30)});
+  var caseEl=document.getElementById("case");if(caseEl)mo.observe(caseEl,{childList:true});
+  window.addEventListener("resize",fixSpinePerRow);
+  fixSpinePerRow();
+})();
+</script>
 </body>
+  
 </html>
