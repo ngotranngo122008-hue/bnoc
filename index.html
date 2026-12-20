@@ -1388,15 +1388,15 @@ aside.sidebar .side-head,aside.sidebar .side-rule,aside.sidebar .side-foot,aside
     display: flex !important;
     align-items: flex-end !important;
     justify-content: flex-start !important;
-    gap: 6px !important;
-    padding: 12px 6px 14px !important;
+    gap: 1px !important;
+    padding: 12px 2px 14px !important;
     min-height: 180px !important;
     overflow-x: auto !important;
     -webkit-overflow-scrolling: touch !important;
     flex-wrap: nowrap !important;
   }
   #case.spines .bk {
-    --ws: clamp(22px, 9vw, 46px) !important;
+    --ws: clamp(22px, 10vw, 50px) !important;
     --H: 170px !important;
     width: var(--ws) !important;
     flex: 0 0 auto !important;
@@ -1446,7 +1446,7 @@ aside.sidebar .side-head,aside.sidebar .side-rule,aside.sidebar .side-foot,aside
     rows.forEach(function(r){ r.querySelectorAll(".bk").forEach(function(bk){ all.push(bk); }); });
     rows.forEach(function(r){ r.remove(); });
 
-    var maxPerRow = 7;
+    var maxPerRow = 8;
     if (window.innerWidth < 400) maxPerRow = 6;
     if (window.innerWidth < 360) maxPerRow = 5;
 
