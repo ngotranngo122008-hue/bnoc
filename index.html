@@ -1668,59 +1668,45 @@ header .tools #q.open {
   #case .row.cover-row { margin-top: 0 !important; padding-top: 2px !important; }
 }
 </style>
-    <style>
-@media (max-width: 768px) {
-  #case.spines .row {
-    justify-content: flex-start !important;
-    padding-left: 4px !important;
-    padding-right: 4px !important;
-    gap: 1px !important;
-  }
-  #case.spines .bk {
-    /* Thu nhỏ chiều rộng gáy sách trên mobile cho nhiều cuốn 1 hàng */
-    width: calc(var(--ws) * 0.72) !important;
-    --fs: 11px !important;
-  }
-}
-</style>
-  <script>
+   <script>
 (function(){
-  function fixSpineMobile(){
+  function fixSpineRows(){
     if (!window.matchMedia("(max-width: 768px)").matches) return;
     var c = document.getElementById("case");
     if (!c || !c.classList.contains("spines")) return;
-    // Bỏ padding 2 bên để trải hết chiều ngang màn hình
-    c.style.setProperty("--pad", "4px");
-    c.querySelectorAll(".row").forEach(function(row){
-      row.style.justifyContent = "flex-start";
-      row.style.paddingLeft = "4px";
-      row.style.paddingRight = "4px";
-      row.style.gap = "1px";
-      row.style.flexWrap = "wrap"; // cho phép xuống hàng tự nhiên khi đầy
-    });
+
+    var rows = c.querySelectorAll(".row");
+    if (rows.length <= 1) return;
+
+    // Gộp tất cả các .bk từ mọi .row vào row đầu tiên
+    var firstRow = rows[0];
+    for (var i = 1; i < rows.length; i++) {
+      var bks = rows[i].querySelectorAll(".bk");
+      bks.forEach(function(bk){
+        firstRow.appendChild(bk);
+      });
+      rows[i].remove();
+    }
+
+    // Cho row đầu cuộn ngang thay vì dồn giữa
+    firstRow.style.display = "flex";
+    firstRow.style.flexWrap = "nowrap";
+    firstRow.style.justifyContent = "flex-start";
+    firstRow.style.overflowX = "auto";
+    firstRow.style.webkitOverflowScrolling = "touch";
+    firstRow.style.paddingLeft = "4px";
+    firstRow.style.paddingRight = "4px";
+    firstRow.style.gap = "2px";
   }
-  var mo = new MutationObserver(fixSpineMobile);
+
+  // Quan sát thay đổi trong #case để tự động gộp lại mỗi khi render
+  var mo = new MutationObserver(fixSpineRows);
   var caseEl = document.getElementById("case");
   if (caseEl) mo.observe(caseEl, {childList: true, subtree: true});
-  window.addEventListener("resize", fixSpineMobile);
-  fixSpineMobile();
+  window.addEventListener("resize", fixSpineRows);
+  fixSpineRows();
 })();
 </script>
-  <style>
-@media (max-width: 768px) {
-  #case.spines .row {
-    justify-content: flex-start !important;
-    padding-left: 4px !important;
-    padding-right: 4px !important;
-    gap: 1px !important;
-    flex-wrap: wrap !important;
-  }
-  #case.spines .bk {
-    width: calc(var(--ws) * 0.62) !important;
-    --fs: 10px !important;
-  }
-}
-</style>
 </body>
  
 </html>
