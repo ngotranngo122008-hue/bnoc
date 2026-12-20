@@ -565,7 +565,97 @@ header,main,body.sidebar-collapsed header,body.sidebar-collapsed main{margin-lef
   background: rgba(250,246,238,.94) !important; border-top: 1px solid rgba(140,120,90,.15);
 }
 #reader[data-th="night"] .rfoot { background: rgba(14,18,26,.94) !important; }
-  
+  @media (max-width: 768px) {
+  /* 1. Sidebar trái -> Thanh điều hướng đáy */
+  aside.sidebar, .sidebar {
+    position: fixed !important;
+    top: auto !important; left: 0 !important; right: 0 !important; bottom: 0 !important;
+    width: 100vw !important; max-width: 100vw !important;
+    height: calc(56px + env(safe-area-inset-bottom, 0px)) !important;
+    padding: 4px 6px calc(4px + env(safe-area-inset-bottom, 0px)) !important;
+    display: flex !important; flex-direction: row !important;
+    align-items: center !important; justify-content: space-around !important;
+    background: var(--hdr) !important; border-top: 1px solid var(--edge) !important;
+    border-right: 0 !important; box-shadow: 0 -4px 16px rgba(0,0,0,.3) !important;
+    z-index: 999 !important;
+  }
+  .sidebar .side-head, .sidebar .side-rule, .sidebar .side-foot,
+  .sidebar .side-spacer, .sidebar #auditOpen { display: none !important; }
+  .sidebar .side-item, .sidebar .side-add {
+    width: 44px !important; height: 44px !important; min-height: 44px !important;
+    padding: 0 !important; margin: 0 !important;
+    display: flex !important; align-items: center !important; justify-content: center !important;
+    flex: 0 0 auto !important;
+  }
+  .sidebar .side-glyph, .sidebar .side-add span { font-size: 1.4rem !important; }
+  .sidebar .side-item:hover::after { display: none !important; }
+
+  /* 2. Bỏ margin trái của header/main, nhường chỗ cho bottom nav */
+  header, main { margin-left: 0 !important; padding-left: 10px !important; padding-right: 10px !important; }
+  header { padding-top: 6px !important; padding-bottom: 6px !important; min-height: 0 !important; gap: 6px !important; }
+  header .logo { font-size: 1.5rem !important; }
+  header .tools { width: 100% !important; margin-left: 0 !important; gap: 6px !important; }
+  header .tools .field { flex: 1 1 0 !important; max-width: none !important; min-width: 0 !important; padding: 6px 10px !important; font-size: .76rem !important; }
+  main { padding-top: 4px !important; padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important; }
+
+  /* 3. Gom bộ lọc + nút gáy/bìa thành 1 hàng cuộn ngang */
+  #filterBar { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; gap: 6px !important; margin: 4px 0 10px !important; padding: 2px 0 6px !important; }
+  #filterBar .statusfilter { display: flex !important; gap: 6px !important; margin: 0 !important; flex: none !important; }
+  #filterBar .statusfilter button, #filterBar .seg button { padding: 5px 12px !important; font-size: .72rem !important; white-space: nowrap !important; }
+  #filterBar .seg { flex: none !important; margin-left: auto !important; }
+  .count { font-size: .74rem !important; margin: 4px 0 6px !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
+
+  /* 4. Bỏ số tập và badge trạng thái dưới tiêu đề sách */
+  .cap em, .cap .stat { display: none !important; }
+  .cap { min-height: 44px !important; padding: 4px 2px 0 !important; }
+
+  /* 5. Kệ bìa sách: 2 cột khít màn hình */
+  #case .row.cover-row { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 10px 8px !important; padding: 4px 0 8px !important; }
+  #case .row.cover-row .book { width: 100% !important; }
+  #case .row.cover-row .cover { width: 100% !important; aspect-ratio: 2/3 !important; }
+  .cap b { font-size: .82rem !important; }
+  .cap span { font-size: .64rem !important; }
+  #case.spines .row { min-height: 180px !important; padding: 10px 2px 14px !important; overflow-x: auto !important; }
+  .bk { --H: 180px !important; }
+
+  /* 6. Modal / chi tiết sách: bottom sheet + nút 2 cột gọn */
+  .overlay { padding: 0 !important; align-items: flex-end !important; }
+  .overlay .glass { width: 100vw !important; max-width: 100vw !important; max-height: 90dvh !important; border-radius: 18px 18px 0 0 !important; padding: 14px 14px calc(18px + env(safe-area-inset-bottom, 0px)) !important; }
+  .detail { display: flex !important; flex-direction: column !important; gap: 10px !important; }
+  .detail .cover { width: 96px !important; margin: 0 auto !important; }
+  .detail h2 { font-size: 1.25rem !important; text-align: center !important; }
+  .detail .by { text-align: center !important; font-size: .8rem !important; }
+  .detail .meta { justify-content: center !important; gap: 6px !important; font-size: .7rem !important; }
+  .statusrow { justify-content: center !important; }
+  #detailActions, .actions { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 7px !important; }
+  #detailActions .btn, .actions .btn { width: 100% !important; padding: 8px 6px !important; font-size: .76rem !important; }
+  #detailActions #edit, #detailActions #read { grid-column: 1 / -1 !important; }
+
+  /* 7. Sticky notes: 2 cột */
+  #nboard { height: calc(100dvh - 118px) !important; }
+  #nstickyLayer { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; padding: 8px !important; }
+  .sn { width: 100% !important; min-height: 140px !important; }
+  .nboard-add { width: 44px !important; height: 44px !important; bottom: calc(64px + env(safe-area-inset-bottom, 0px)) !important; }
+
+  /* 8. Đưa nút Backup cũ thành thanh nổi, ẩn hàng cũ */
+  .storage-actions { position: fixed !important; right: 10px !important; bottom: calc(64px + env(safe-area-inset-bottom, 0px)) !important; display: flex !important; flex-direction: column !important; gap: 6px !important; margin: 0 !important; z-index: 45 !important; }
+  .storage-actions .btn, .storage-actions label.btn { width: 38px !important; height: 38px !important; padding: 0 !important; border-radius: 50% !important; font-size: 0 !important; display: flex !important; align-items: center !important; justify-content: center !important; }
+  .storage-actions #exportBackup::before { content: "⬇"; font-size: 1rem !important; }
+  .storage-actions label[for="importBackupFile"]::before { content: "⬆"; font-size: 1rem !important; }
+
+  /* 9. Trình đọc EPUB kiểu Apple Books + toolbar tàng hình */
+  #reader .rbar { position: absolute !important; top: env(safe-area-inset-top, 0px) !important; left: 0 !important; right: 0 !important; z-index: 15 !important; transform: translateY(-100%) !important; opacity: 0 !important; pointer-events: none !important; transition: transform .24s, opacity .18s !important; background: rgba(250,246,238,.94) !important; border-bottom: 1px solid rgba(140,120,90,.2) !important; padding: 5px 6px !important; display: flex !important; flex-wrap: wrap !important; gap: 4px !important; }
+  #reader.rbar-open .rbar { transform: none !important; opacity: 1 !important; pointer-events: auto !important; }
+  #reader[data-th="night"] .rbar { background: rgba(14,18,26,.94) !important; }
+  #reader .rbar .rtools { width: 100% !important; display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; gap: 4px !important; }
+  #reader .rbar .rb, #reader .rbar .btn { min-width: 28px !important; height: 28px !important; padding: 0 6px !important; font-size: .7rem !important; }
+  #reader .rmain { padding: 0 !important; overflow: hidden !important; }
+  #viewer { width: 100% !important; max-width: 100vw !important; overflow-x: hidden !important; }
+  #reader .rnav { display: none !important; }
+  #reader .rfoot { background: rgba(250,246,238,.94) !important; padding: 5px 10px calc(6px + env(safe-area-inset-bottom, 0px)) !important; }
+  #reader[data-th="night"] .rfoot { background: rgba(14,18,26,.94) !important; }
+  #reader .rdrawer { width: 100vw !important; z-index: 25 !important; }
+}
 </style>
 <script>
 window.__bnookEpubReady=(function(){let pending;function loadOne(url,test){return new Promise((resolve,reject)=>{if(test())return resolve();const el=document.createElement('script');el.src=url;el.async=true;const timer=setTimeout(()=>{el.remove();reject(new Error('Timeout: '+url))},9000);el.onload=()=>{clearTimeout(timer);test()?resolve():(el.remove(),reject(new Error('Không khởi tạo được: '+url)))};el.onerror=()=>{clearTimeout(timer);el.remove();reject(new Error('Không tải được: '+url))};document.head.appendChild(el)})}async function tryList(urls,test,label){const errors=[];for(const url of urls){try{await loadOne(url,test);return}catch(e){errors.push(e.message)}}throw new Error(label+' không tải được. '+errors.join(' | '))}return function(){if(!pending)pending=(async()=>{await tryList(['https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js','https://unpkg.com/jszip@3.10.1/dist/jszip.min.js','https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js'],()=>typeof window.JSZip==='function','JSZip');await tryList(['https://cdn.jsdelivr.net/npm/epubjs@0.3.93/dist/epub.min.js','https://unpkg.com/epubjs@0.3.93/dist/epub.min.js','https://cdnjs.cloudflare.com/ajax/libs/epub.js/0.3.93/epub.min.js'],()=>typeof window.ePub==='function','epub.js');return true})().catch(err=>{pending=null;throw err});return pending}})();
