@@ -1009,6 +1009,332 @@ header,main,body.sidebar-collapsed header,body.sidebar-collapsed main{margin-lef
   #case .row.cover-row { gap: 8px !important; }
   #nstickyLayer { grid-template-columns: 1fr !important; }
 }
+  /* =========================================================
+   BNOOK — MOBILE V3: ICON HOÁ + TÀNG HÌNH + TỐI ĐA KHOẢNG TRỐNG
+   ========================================================= */
+@media (max-width: 768px) {
+
+  /* ===== A. KHUNG TRANG NGOÀI: NÉN TỐI ĐA ===== */
+  body > main {
+    padding-top: 2px !important;
+    padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  /* Header: bỏ logo to đùng, chỉ giữ 1 hàng icon + search */
+  body > header {
+    padding: 4px 8px !important;
+    min-height: 44px !important;
+    gap: 4px !important;
+  }
+  body > header .logo {
+    font-size: 1.3rem !important;
+    flex: 0 0 auto !important;
+  }
+  body > header .tools {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    gap: 4px !important;
+  }
+  body > header .tools .field {
+    height: 34px !important;
+    padding: 4px 8px !important;
+    font-size: .74rem !important;
+    border-radius: 8px !important;
+  }
+
+  /* Ẩn hoàn toàn tiêu đề đếm sách dài dòng, thay bằng chip nhỏ */
+  .count {
+    font-size: .68rem !important;
+    opacity: .7 !important;
+    flex: 0 1 auto !important;
+  }
+
+  /* Thanh bar (chuyển Gáy/Bìa + count) → nén còn 1 hàng 32px */
+  .bar {
+    margin: 0 0 2px !important;
+    min-height: 32px !important;
+  }
+  .seg button {
+    padding: 4px 8px !important;
+    font-size: .68rem !important;
+  }
+
+  /* Bộ lọc trạng thái: chỉ còn icon, cuộn ngang 28px */
+  .statusfilter {
+    margin: 0 0 4px !important;
+    padding-bottom: 0 !important;
+  }
+  .statusfilter button {
+    padding: 3px 8px !important;
+    font-size: .66rem !important;
+    border-radius: 999px !important;
+  }
+
+  /* Backup: gom thành 2 nút icon tròn nhỏ, float góc phải */
+  .storage-actions {
+    position: fixed !important;
+    right: 10px !important;
+    bottom: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+    margin: 0 !important;
+    z-index: 35 !important;
+    opacity: .92 !important;
+  }
+  .storage-actions .btn,
+  .storage-actions label.btn {
+    width: 36px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    font-size: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,.35) !important;
+  }
+  .storage-actions .btn::before,
+  .storage-actions label.btn::before {
+    font-size: 1rem !important;
+    line-height: 1 !important;
+  }
+  /* Icon: Xuất = ⬇ ; Phục hồi = ⬆ */
+  .storage-actions #exportBackup::before { content: "⬇"; }
+  .storage-actions label[for="importBackupFile"]::before { content: "⬆"; }
+
+  /* ===== B. KỆ SÁCH: SÁT MÉP, 2 CỘT RỘNG ===== */
+  #case .row.cover-row {
+    gap: 8px 6px !important;
+    padding: 4px 0 8px !important;
+  }
+  #case .row.cover-row .cover {
+    border-radius: 4px 6px 6px 4px !important;
+  }
+  #case .row.cover-row .cap {
+    min-height: 56px !important;
+    padding: 4px 1px 0 !important;
+  }
+  .cap b { font-size: .82rem !important; }
+  .cap span { font-size: .64rem !important; }
+  .cap em { font-size: .6rem !important; }
+  .cap .stat { margin-top: 1px !important; }
+  .cap .stat .pctv { font-size: .6rem !important; }
+  .badge { font-size: .56rem !important; padding: 0 5px !important; }
+
+  /* ===== C. CHI TIẾT SÁCH: ẢNH BÌA NHỎ + NÚT ICON ===== */
+  .detail .cover { width: 78px !important; }
+  .detail h2 { font-size: 1.15rem !important; }
+  .detail .by { font-size: .76rem !important; }
+  .detail .meta { font-size: .68rem !important; gap: 6px !important; }
+
+  .statusrow button {
+    padding: 3px 8px !important;
+    font-size: .66rem !important;
+  }
+  .progrow { font-size: .7rem !important; }
+  .progrow .numin { width: 56px !important; padding: 3px 5px !important; font-size: .7rem !important; }
+
+  /* Nút hành động chi tiết → chỉ icon */
+  #detailActions {
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 6px !important;
+  }
+  #detailActions .btn,
+  #detailActions label.btn {
+    font-size: 0 !important;
+    padding: 6px 0 !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    border-radius: 10px !important;
+    position: relative !important;
+  }
+  #detailActions .btn::before,
+  #detailActions label.btn::before {
+    font-size: 1.05rem !important;
+    line-height: 1 !important;
+    display: block !important;
+  }
+  /* Icon cho từng nút */
+  #detailActions #del::before { content: "🗑"; }
+  #detailActions label[for="attach"]::before { content: "📎"; }
+  #detailActions #edit::before { content: "✏️"; }
+  #detailActions #dnotes::before { content: "📝"; }
+  #detailActions #read::before { content: "▶️"; }
+
+  /* Nút Đọc + Sửa trải full hàng để dễ bấm */
+  #detailActions #read,
+  #detailActions #edit {
+    grid-column: span 2 !important;
+  }
+  #detailActions #read {
+    grid-column: 1 / -1 !important;
+    height: 44px !important;
+    font-size: .82rem !important;
+    background: var(--gold) !important;
+    color: var(--btnink) !important;
+  }
+  #detailActions #read::before { content: "▶  "; }
+
+  /* ===== D. TRÌNH ĐỌC EPUB: TOOLBAR TÀNG HÌNH + ICON ===== */
+  /* Mặc định ẩn toolbar */
+  #reader .rbar {
+    position: absolute !important;
+    top: env(safe-area-inset-top, 0px) !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 15 !important;
+    transform: translateY(-100%) !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: transform .25s cubic-bezier(.22,1,.36,1), opacity .2s !important;
+    background: var(--rbg, #0b0f18) !important;
+    border-bottom: 1px solid rgba(128,128,128,.25) !important;
+    box-shadow: 0 6px 20px rgba(0,0,0,.4) !important;
+    padding: 4px 6px !important;
+    max-height: 44dvh !important;
+    overflow-y: auto !important;
+  }
+
+  /* Khi có class .rbar-open → hiện */
+  #reader.rbar-open .rbar {
+    transform: none !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+
+  /* Vùng kích hoạt: dải mỏng 20px sát mép trên */
+  #reader .rbar-trigger {
+    position: absolute !important;
+    top: env(safe-area-inset-top, 0px) !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 20px !important;
+    z-index: 14 !important;
+    background: transparent !important;
+    pointer-events: auto !important;
+  }
+
+  /* Nút nổi nhỏ ở góc trên phải để bật/tắt toolbar */
+  #reader .rbar-toggle {
+    position: absolute !important;
+    top: calc(env(safe-area-inset-top, 0px) + 6px) !important;
+    right: 8px !important;
+    z-index: 16 !important;
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 50% !important;
+    background: rgba(0,0,0,.45) !important;
+    color: #fff !important;
+    border: 1px solid rgba(255,255,255,.3) !important;
+    font-size: 1rem !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    backdrop-filter: blur(6px) !important;
+    opacity: .85 !important;
+  }
+  #reader.rbar-open .rbar-toggle {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  /* Khi toolbar ẩn, vùng đọc chiếm toàn bộ */
+  #reader .rmain {
+    padding-top: 0 !important;
+  }
+
+  /* Nút trong toolbar: chỉ icon, cao 28px */
+  #reader .rbar .rb,
+  #reader .rbar .btn,
+  #reader .rbar .th,
+  #reader .rbar .hl-c {
+    min-width: 28px !important;
+    height: 28px !important;
+    padding: 0 5px !important;
+    font-size: .7rem !important;
+    border-radius: 6px !important;
+  }
+  #reader .rbar .rb.th { width: 18px !important; min-width: 18px !important; height: 18px !important; }
+  #reader .rbar .hl-c { width: 18px !important; height: 18px !important; min-width: 18px !important; }
+
+  #reader .rbar #rfont,
+  #reader .rbar #rlh,
+  #reader .rbar #rbm {
+    width: 62px !important;
+    max-width: 62px !important;
+    height: 28px !important;
+    font-size: .62rem !important;
+    padding: 2px 3px !important;
+  }
+  #reader .rbar .rtitle {
+    font-size: .72rem !important;
+    max-width: 30vw !important;
+  }
+
+  /* ===== E. CÁC NÚT CHỮ KHÁC → ICON ===== */
+  /* Chuyển chế độ đọc: bỏ chữ, để icon */
+  #rmode { font-size: 0 !important; }
+  #rmode::before { content: "↔"; font-size: 1rem !important; }
+  #reader.scrolled #rmode::before { content: "↕"; }
+
+  /* Nút Ghi chú trong reader: icon bút */
+  #rnote {
+    font-size: 0 !important;
+    min-width: 28px !important;
+    padding: 0 6px !important;
+  }
+  #rnote::before { content: "✏️"; font-size: .9rem !important; }
+
+  /* Nút Sổ tay: icon sách */
+  #rqopen {
+    font-size: 0 !important;
+    min-width: 28px !important;
+    padding: 0 6px !important;
+  }
+  #rqopen::before { content: "📖"; font-size: .9rem !important; }
+
+  /* Sửa review / Xóa review: icon */
+  #rvEdit, #rvSave, #rvCancel, #rvDel {
+    font-size: 0 !important;
+    min-width: 34px !important;
+    height: 34px !important;
+    padding: 0 !important;
+    border-radius: 8px !important;
+  }
+  #rvEdit::before { content: "✏️"; font-size: 1rem !important; }
+  #rvSave::before { content: "💾"; font-size: 1rem !important; }
+  #rvCancel::before { content: "✖"; font-size: 1rem !important; }
+  #rvDel::before { content: "🗑"; font-size: 1rem !important; }
+  #rvStart { font-size: 0 !important; height: 34px !important; min-width: 34px !important; padding: 0 !important; }
+  #rvStart::before { content: "📝"; font-size: 1rem !important; }
+
+  /* Nút thêm sách nổi: đã là icon + rồi, thu nhỏ 48px */
+  #nboardAdd {
+    width: 46px !important;
+    height: 46px !important;
+    bottom: calc(66px + env(safe-area-inset-bottom, 0px)) !important;
+    right: 12px !important;
+    font-size: 1.6rem !important;
+  }
+
+  /* ===== F. ẨN CÁC PHẦN THỪA TRONG STICKY/MODAL ===== */
+  .nboard-hint { display: none !important; }
+  .sn-grip { display: none !important; }
+  .sn-quote { max-height: 48px !important; }
+
+  /* Sổ tay trích dẫn: nút thêm ghi chú → icon */
+  #rdadd { font-size: 0 !important; height: 34px !important; padding: 0 !important; }
+  #rdadd::before { content: "＋"; font-size: 1.2rem !important; }
+
+  /* Journal: nút ghi nhật ký → icon */
+  #jadd { font-size: 0 !important; min-width: 40px !important; padding: 0 !important; height: 36px !important; }
+  #jadd::before { content: "＋"; font-size: 1.2rem !important; }
+
+  /* Nút đóng chung: nhỏ lại */
+  .overlay .glass .x { font-size: 1.3rem !important; top: 6px !important; right: 8px !important; }
+}
 </style>
 <script>
 window.__bnookEpubReady=(function(){let pending;function loadOne(url,test){return new Promise((resolve,reject)=>{if(test())return resolve();const el=document.createElement('script');el.src=url;el.async=true;const timer=setTimeout(()=>{el.remove();reject(new Error('Timeout: '+url))},9000);el.onload=()=>{clearTimeout(timer);test()?resolve():(el.remove(),reject(new Error('Không khởi tạo được: '+url)))};el.onerror=()=>{clearTimeout(timer);el.remove();reject(new Error('Không tải được: '+url))};document.head.appendChild(el)})}async function tryList(urls,test,label){const errors=[];for(const url of urls){try{await loadOne(url,test);return}catch(e){errors.push(e.message)}}throw new Error(label+' không tải được. '+errors.join(' | '))}return function(){if(!pending)pending=(async()=>{await tryList(['https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js','https://unpkg.com/jszip@3.10.1/dist/jszip.min.js','https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js'],()=>typeof window.JSZip==='function','JSZip');await tryList(['https://cdn.jsdelivr.net/npm/epubjs@0.3.93/dist/epub.min.js','https://unpkg.com/epubjs@0.3.93/dist/epub.min.js','https://cdnjs.cloudflare.com/ajax/libs/epub.js/0.3.93/epub.min.js'],()=>typeof window.ePub==='function','epub.js');return true})().catch(err=>{pending=null;throw err});return pending}})();
