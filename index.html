@@ -1381,6 +1381,105 @@ aside.sidebar .side-head,aside.sidebar .side-rule,aside.sidebar .side-foot,aside
   fixSpinePerRow();
 })();
 </script>
+  <!-- ===== FIX GÁY SÁCH ĐÈ NHAU (ĐÈ LÊN ĐOẠN CŨ) ===== -->
+<style>
+@media (max-width: 768px) {
+  #case.spines .row {
+    display: flex !important;
+    align-items: flex-end !important;
+    justify-content: flex-start !important;
+    gap: 6px !important;
+    padding: 12px 6px 14px !important;
+    min-height: 180px !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    flex-wrap: nowrap !important;
+  }
+  #case.spines .bk {
+    --ws: clamp(22px, 9vw, 46px) !important;
+    --H: 170px !important;
+    width: var(--ws) !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    position: relative !important;
+    transform: none !important;
+  }
+  #case.spines .bk .fv { display: none !important; }
+  #case.spines .bk .fs {
+    transform: translateZ(0) !important;
+    width: var(--ws) !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+  }
+  #case.spines .bk .cub { transform: none !important; }
+  #case.spines .bk .tt { font-size: 10px !important; }
+  #case.spines .bk .ft { font-size: 8px !important; }
+  #case.spines .bk .no { font-size: 10px !important; margin: 4px 0 !important; }
+  #case.spines .bk::after { display: none !important; }
+  /* Vô hiệu hóa mọi transform gây đè */
+  #case.spines .bk.on, #case.spines .bk:hover, #case.spines .bk:focus-visible {
+    --o: 0 !important;
+    transform: none !important;
+  }
+}
+</style>
+
+<script>
+(function(){
+  // Vô hiệu hoá các hàm chia hàng cũ nếu đã tồn tại
+  window.fixSpineMobile = function(){};
+  window.fixSpinePerRow = function(){};
+  window.fixSpineRows = function(){};
+
+  function layoutSpines(){
+    if (!window.matchMedia("(max-width: 768px)").matches) return;
+    var c = document.getElementById("case");
+    if (!c || !c.classList.contains("spines")) return;
+
+    // Nếu đã chia hàng đúng (mỗi cuốn width nhỏ) thì thôi
+    var rows = c.querySelectorAll(".row");
+    if (!rows.length) return;
+
+    // Gom toàn bộ .bk lại
+    var all = [];
+    rows.forEach(function(r){ r.querySelectorAll(".bk").forEach(function(bk){ all.push(bk); }); });
+    rows.forEach(function(r){ r.remove(); });
+
+    var maxPerRow = 7;
+    if (window.innerWidth < 400) maxPerRow = 6;
+    if (window.innerWidth < 360) maxPerRow = 5;
+
+    for (var i = 0; i < all.length; i += maxPerRow) {
+      var row = document.createElement("div");
+      row.className = "row";
+      all.slice(i, i + maxPerRow).forEach(function(bk){
+        bk.style.removeProperty("width");
+        bk.style.removeProperty("--fs");
+        bk.style.removeProperty("transform");
+        row.appendChild(bk);
+      });
+      c.appendChild(row);
+    }
+  }
+
+  // Ghi đè observer cũ bằng observer mới (tự ngắt cái trước đó nếu còn)
+  if (window.__spineObs) {
+    try { window.__spineObs.disconnect(); } catch(e){}
+  }
+  var mo = new MutationObserver(function(){
+    clearTimeout(window.__spineLayoutT);
+    window.__spineLayoutT = setTimeout(layoutSpines, 50);
+  });
+  var caseEl = document.getElementById("case");
+  if (caseEl) {
+    mo.observe(caseEl, {childList: true});
+    window.__spineObs = mo;
+  }
+  window.addEventListener("resize", layoutSpines);
+  layoutSpines();
+})();
+</script>
 </body>
   
 </html>
