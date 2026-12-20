@@ -509,832 +509,63 @@ header,main,body.sidebar-collapsed header,body.sidebar-collapsed main{margin-lef
 #coverPrev{width:64px;height:96px;object-fit:cover;border-radius:3px;border:1px solid var(--edge);background:var(--shelf)}
 .bk.dragging-book{opacity:.45}.bk.drop-target{outline:2px dashed var(--gold-hi);outline-offset:4px}
 .bk[draggable="true"]{cursor:grab}
-/* =========================================================
-   BNOOK — MOBILE V2 (GHI ĐÈ KHỐI CŨ)
-   Sửa: sidebar->bottom nav + toolbar đọc 2 hàng + hết cắt chữ
-   ========================================================= */
-@media (max-width: 768px) {
-
-  /* ===== 1. SIDEBAR -> BOTTOM NAV (ép mạnh hơn khối cũ) ===== */
-  body > aside#sidebar,
-  body > aside.sidebar,
-  aside#sidebar.sidebar {
-    position: fixed !important;
-    inset: auto 0 0 0 !important;
-    top: auto !important;
-    left: 0 !important;
-    right: 0 !important;
-    bottom: 0 !important;
-    width: 100vw !important;
-    max-width: 100vw !important;
-    height: calc(56px + env(safe-area-inset-bottom, 0px)) !important;
-    min-height: 56px !important;
-    max-height: calc(60px + env(safe-area-inset-bottom, 0px)) !important;
-    padding: 4px 4px calc(4px + env(safe-area-inset-bottom, 0px)) !important;
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    justify-content: space-around !important;
-    gap: 0 !important;
-    background: var(--hdr, rgba(13,10,14,.96)) !important;
-    backdrop-filter: blur(16px) !important;
-    -webkit-backdrop-filter: blur(16px) !important;
-    border-right: 0 !important;
-    border-top: 1px solid var(--edge) !important;
-    box-shadow: 0 -4px 18px rgba(0,0,0,.45) !important;
-    z-index: 999 !important;
-    border-radius: 0 !important;
-    transform: none !important;
-    overflow: visible !important;
-  }
-
-  body > aside#sidebar .side-head,
-  body > aside#sidebar .side-rule,
-  body > aside#sidebar .side-foot,
-  body > aside#sidebar .side-toggle,
-  body > aside#sidebar .side-spacer,
-  body > aside#sidebar #auditOpen {
-    display: none !important;
-  }
-
-  body > aside#sidebar .side-item,
-  body > aside#sidebar .side-add {
-    width: 46px !important;
-    height: 46px !important;
-    min-height: 46px !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    border-radius: 10px !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    flex: 0 0 auto !important;
-  }
-
-  body > aside#sidebar .side-glyph {
-    font-size: 1.45rem !important;
-    line-height: 1 !important;
-    width: auto !important;
-  }
-  body > aside#sidebar .side-add span {
-    font-size: 1.5rem !important;
-  }
-  body > aside#sidebar .side-item:hover::after {
-    display: none !important;
-  }
-
-  /* Header & Main: bỏ margin trái, chừa chỗ đáy cho bottom nav */
-  body > header,
-  body > main {
-    margin-left: 0 !important;
-    padding-left: 10px !important;
-    padding-right: 10px !important;
-  }
-  body > header {
-    padding-top: 6px !important;
-    padding-bottom: 6px !important;
-    gap: 6px !important;
-    min-height: 0 !important;
-  }
-  body > header .logo {
-    font-size: 1.6rem !important;
-  }
-  body > header .tools {
-    width: 100% !important;
-    margin-left: 0 !important;
-    gap: 6px !important;
-  }
-  body > header .tools .field {
-    flex: 1 1 0 !important;
-    max-width: none !important;
-    min-width: 0 !important;
-    padding: 7px 10px !important;
-    font-size: .78rem !important;
-    border-radius: 10px !important;
-  }
-
-  body > main {
-    padding-top: 6px !important;
-    padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
-  }
-
-  /* ===== 2. GOM THANH TIỆN ÍCH NGOÀI KỆ ===== */
-  .home, .qcard, .frieze { display: none !important; }
-
-  .bar {
-    margin: 0 0 4px !important;
-    gap: 4px !important;
-  }
-  .count {
-    font-size: .78rem !important;
-    margin: 0 !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-    flex: 1 1 0 !important;
-    min-width: 0 !important;
-  }
-  .seg button {
-    padding: 4px 9px !important;
-    font-size: .72rem !important;
-  }
-
-  .statusfilter {
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    overflow-x: auto !important;
-    -webkit-overflow-scrolling: touch !important;
-    gap: 5px !important;
-    margin: 0 0 6px !important;
-    padding-bottom: 2px !important;
-    scrollbar-width: none !important;
-  }
-  .statusfilter::-webkit-scrollbar { display: none !important; }
-  .statusfilter button {
-    flex: 0 0 auto !important;
-    white-space: nowrap !important;
-    padding: 5px 11px !important;
-    font-size: .72rem !important;
-  }
-
-  .storage-actions {
-    margin: 2px 0 4px !important;
-    gap: 5px !important;
-  }
-  .storage-actions .btn {
-    padding: 5px 10px !important;
-    font-size: .7rem !important;
-  }
-
-  /* ===== 3. KỆ BÌA SÁCH 2 CỘT KHÍT MÀN ===== */
-  #case { padding: 0 !important; margin: 0 !important; }
-
-  #case .row.cover-row {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
-    gap: 12px 10px !important;
-    padding: 6px 2px 12px !important;
-    min-height: 0 !important;
-    border: 0 !important;
-  }
-  #case .row.cover-row::before,
-  #case .row.cover-row::after { display: none !important; }
-
-  #case .row.cover-row .book {
-    width: 100% !important;
-    max-width: 100% !important;
-    display: flex !important;
-    flex-direction: column !important;
-  }
-  #case .row.cover-row .cover {
-    width: 100% !important;
-    height: auto !important;
-    aspect-ratio: 2/3 !important;
-    border-radius: 6px 10px 10px 6px !important;
-  }
-  #case .row.cover-row .cap {
-    min-height: 72px !important;
-    height: auto !important;
-    padding: 5px 2px 0 !important;
-  }
-  .cap b { font-size: .88rem !important; }
-  .cap span { font-size: .68rem !important; }
-  .cap em { font-size: .64rem !important; }
-  .cap .stat { margin-top: 2px !important; }
-  .cap .stat .pctv { font-size: .64rem !important; }
-  .badge { font-size: .6rem !important; padding: 1px 6px !important; }
-
-  /* Kệ gáy sách: cuộn ngang */
-  #case.spines .row {
-    min-height: 185px !important;
-    padding: 12px 2px 18px !important;
-    gap: 2px !important;
-    justify-content: flex-start !important;
-    overflow-x: auto !important;
-  }
-  .bk { --H: 185px !important; transform: none !important; }
-  .bk:hover, .bk:focus-visible { --o: 0 !important; }
-
-  /* ===== 4. CHI TIẾT SÁCH: NÚT 2 CỘT ĐỀU ===== */
-  .overlay {
-    padding: 0 !important;
-    align-items: flex-end !important;
-  }
-  .overlay .glass {
-    width: 100vw !important;
-    max-width: 100vw !important;
-    max-height: 90dvh !important;
-    border-radius: 18px 18px 0 0 !important;
-    padding: 14px 14px calc(18px + env(safe-area-inset-bottom, 0px)) !important;
-    border-left: 0 !important;
-    border-right: 0 !important;
-    border-bottom: 0 !important;
-  }
-  .overlay .glass .x {
-    top: 8px !important;
-    right: 10px !important;
-    font-size: 1.5rem !important;
-  }
-
-  .detail {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 10px !important;
-  }
-  .detail .cover {
-    width: 100px !important;
-    margin: 0 auto !important;
-  }
-  .detail h2 {
-    font-size: 1.3rem !important;
-    text-align: center !important;
-  }
-  .detail .by {
-    text-align: center !important;
-    font-size: .82rem !important;
-    margin: 2px 0 6px !important;
-  }
-  .detail .meta {
-    justify-content: center !important;
-    gap: 8px !important;
-    font-size: .72rem !important;
-    margin-bottom: 8px !important;
-  }
-
-  .statusrow {
-    justify-content: center !important;
-    gap: 5px !important;
-    margin-bottom: 8px !important;
-  }
-  .statusrow button {
-    padding: 5px 10px !important;
-    font-size: .7rem !important;
-  }
-  .progbox { margin-bottom: 8px !important; }
-  .progrow { gap: 5px !important; font-size: .74rem !important; }
-  .progrow .numin { width: 62px !important; padding: 4px 6px !important; }
-  .progrow .unit { padding: 4px 6px !important; font-size: .72rem !important; }
-
-  #detailActions, .actions {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
-    gap: 7px !important;
-    margin-top: 10px !important;
-  }
-  #detailActions .btn, .actions .btn {
-    width: 100% !important;
-    padding: 8px 6px !important;
-    font-size: .76rem !important;
-    text-align: center !important;
-  }
-  #detailActions #edit,
-  #detailActions #read {
-    grid-column: 1 / -1 !important;
-  }
-
-  .grid { grid-template-columns: 1fr !important; gap: 10px !important; }
-
-  /* ===== 5. STICKY NOTES 2 CỘT ===== */
-  #nboard {
-    height: calc(100dvh - 118px) !important;
-    min-height: 320px !important;
-  }
-  #nstickyLayer {
-    padding: 8px !important;
-    gap: 10px !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    display: grid !important;
-  }
-  .sn {
-    width: 100% !important;
-    min-height: 150px !important;
-    max-height: 260px !important;
-  }
-  .sn-title { font-size: .86rem !important; padding: 6px 8px 2px !important; }
-  .sn-body { font-size: .78rem !important; padding: 6px 8px !important; }
-  .sn-quote { font-size: .72rem !important; margin: 6px 8px 0 !important; }
-  .sn-foot { font-size: .58rem !important; padding: 3px 8px 5px !important; }
-  .sn-btn { width: 22px !important; height: 22px !important; }
-  .sn-dot { width: 12px !important; height: 12px !important; min-width: 12px !important; }
-
-  .nboard-add {
-    right: 12px !important;
-    bottom: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
-    width: 46px !important;
-    height: 46px !important;
-    font-size: 1.7rem !important;
-  }
-  .nboard-hint { display: none !important; }
-
-  /* ===== 6. TRÌNH ĐỌC EPUB: GOM TOOLBAR + HẾT CẮT CHỮ ===== */
-  #reader {
-    padding-top: env(safe-area-inset-top, 0px) !important;
-    padding-bottom: env(safe-area-inset-bottom, 0px) !important;
-  }
-
-  /* Toolbar chỉ còn 2 hàng mỏng */
-  #reader .rbar {
-    padding: 5px 6px !important;
-    gap: 4px !important;
-    display: flex !important;
-    flex-wrap: wrap !important;
-    align-items: center !important;
-    max-height: none !important;
-    overflow: visible !important;
-    border-bottom: 1px solid rgba(128,128,128,.2) !important;
-  }
-
-  #reader .rbar #rclose {
-    order: 1 !important;
-    min-width: 28px !important;
-    height: 28px !important;
-    padding: 0 !important;
-    font-size: 1rem !important;
-  }
-  #reader .rbar #rtoc {
-    order: 2 !important;
-    flex: 1 1 90px !important;
-    max-width: 130px !important;
-    height: 28px !important;
-    padding: 2px 6px !important;
-    font-size: .72rem !important;
-    border-radius: 6px !important;
-  }
-  #reader .rbar .rtitle {
-    order: 3 !important;
-    font-size: .76rem !important;
-    max-width: 36vw !important;
-    margin-right: 0 !important;
-  }
-  #reader .rbar #rqopen {
-    order: 4 !important;
-    height: 28px !important;
-    padding: 0 8px !important;
-    font-size: .72rem !important;
-    border-radius: 6px !important;
-  }
-
-  /* Hàng 2: toàn bộ nút công cụ vuốt ngang 1 dòng */
-  #reader .rbar .rtools {
-    order: 5 !important;
-    width: 100% !important;
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    overflow-x: auto !important;
-    -webkit-overflow-scrolling: touch !important;
-    gap: 4px !important;
-    padding: 2px 0 3px !important;
-    scrollbar-width: none !important;
-  }
-  #reader .rbar .rtools::-webkit-scrollbar { display: none !important; }
-
-  #reader .rbar .rb,
-  #reader .rbar .btn,
-  #reader .rbar .th,
-  #reader .rbar .hl-c {
-    flex: 0 0 auto !important;
-    min-width: 28px !important;
-    height: 28px !important;
-    padding: 0 6px !important;
-    font-size: .72rem !important;
-    border-radius: 6px !important;
-  }
-  #reader .rbar .rb.th {
-    width: 20px !important;
-    min-width: 20px !important;
-    height: 20px !important;
-  }
-  #reader .rbar .hl-c {
-    width: 20px !important;
-    height: 20px !important;
-    min-width: 20px !important;
-  }
-  #reader .rbar #rfont,
-  #reader .rbar #rlh,
-  #reader .rbar #rbm {
-    flex: 0 0 auto !important;
-    width: 78px !important;
-    max-width: 78px !important;
-    height: 28px !important;
-    padding: 2px 4px !important;
-    font-size: .66rem !important;
-    border-radius: 6px !important;
-  }
-  #reader .rbar .ralign {
-    gap: 2px !important;
-    flex: 0 0 auto !important;
-  }
-  #reader .rbar #rnote {
-    padding: 0 7px !important;
-    font-size: .7rem !important;
-  }
-
-  /* Vùng đọc: khóa 100vw + overflow-x hidden để hết cắt mép phải */
-  #reader .rmain {
-    width: 100% !important;
-    flex: 1 1 auto !important;
-    min-height: 0 !important;
-    display: flex !important;
-    position: relative !important;
-    overflow: hidden !important;
-    padding: 0 !important;
-    margin: 0 !important;
-  }
-  #viewer {
-    width: 100% !important;
-    max-width: 100vw !important;
-    height: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    overflow-x: hidden !important;
-    box-sizing: border-box !important;
-  }
-
-  /* Ép nội dung bên trong iframe của epub.js không tràn phải */
-  #viewer iframe {
-    width: 100% !important;
-    max-width: 100% !important;
-    border: 0 !important;
-    display: block !important;
-  }
-
-  #reader .rnav { display: none !important; }
-
-  #reader .rfoot {
-    padding: 5px 10px calc(6px + env(safe-area-inset-bottom, 0px)) !important;
-    gap: 8px !important;
-  }
-  #reader .rfoot span {
-    width: 36px !important;
-    font-size: .72rem !important;
-  }
-
-  #reader .rdrawer {
-    top: 0 !important;
-    width: 100vw !important;
-    z-index: 25 !important;
-  }
-  #reader .rd-head { padding: 8px 12px !important; }
-  #reader .rd-list { padding: 8px 10px !important; }
-  .rq-item { padding: 10px 12px !important; }
-
-  /* Sticky zoom full màn hình */
-  .snx { padding: 0 !important; }
-  .snx-sheet {
-    width: 100vw !important;
-    height: 100dvh !important;
-    max-height: 100dvh !important;
-    border-radius: 0 !important;
-  }
-  .snx-scroll { padding: 14px !important; }
-
-  /* Modal ghi chú từ đoạn văn */
-  #ov-qnote .glass {
-    padding: 14px 12px calc(16px + env(safe-area-inset-bottom, 0px)) !important;
-  }
-  .qn-fields { grid-template-columns: 1fr !important; gap: 8px !important; }
-  #qnText { min-height: 110px !important; }
-
-  /* Toast */
-  .toast {
-    bottom: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
-    font-size: .78rem !important;
-    padding: 8px 14px !important;
-  }
+/* ===== TÙY CHỈNH GIAO DIỆN ĐIỆN THOẠI ===== */
+#filterBar {
+  display: flex; align-items: center; gap: 6px; flex-wrap: nowrap;
+  overflow-x: auto; padding: 4px 0 8px; margin: 0 0 10px;
+  scrollbar-width: none;
 }
-
-/* Màn hình rất nhỏ (iPhone SE / 360px) */
-@media (max-width: 380px) {
-  body > header .logo { font-size: 1.4rem !important; }
-  #case .row.cover-row { gap: 8px !important; }
-  #nstickyLayer { grid-template-columns: 1fr !important; }
+#filterBar::-webkit-scrollbar { display: none; }
+#filterBar .statusfilter { display: flex; gap: 6px; flex: none; margin: 0; }
+#filterBar .statusfilter button {
+  font-size: .75rem; padding: 5px 12px; border-radius: 999px;
+  border: 1px solid var(--edge); background: transparent; color: var(--muted);
+  white-space: nowrap;
 }
-  /* =========================================================
-   BNOOK — MOBILE V3: ICON HOÁ + TÀNG HÌNH + TỐI ĐA KHOẢNG TRỐNG
-   ========================================================= */
-@media (max-width: 768px) {
+#filterBar .statusfilter button.on { color: var(--gold-hi); border-color: var(--gold); background: rgba(157,121,80,.14); }
+#filterBar .seg { flex: none; margin-left: auto; }
+#filterBar .seg button { padding: 5px 12px; font-size: .75rem; white-space: nowrap; }
 
-  /* ===== A. KHUNG TRANG NGOÀI: NÉN TỐI ĐA ===== */
-  body > main {
-    padding-top: 2px !important;
-    padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px)) !important;
-  }
+/* Ẩn số tập & trạng thái dưới tiêu đề sách */
+.cap em, .cap .stat { display: none !important; }
+.cap { min-height: 44px !important; height: auto !important; padding-top: 4px !important; }
 
-  /* Header: bỏ logo to đùng, chỉ giữ 1 hàng icon + search */
-  body > header {
-    padding: 4px 8px !important;
-    min-height: 44px !important;
-    gap: 4px !important;
-  }
-  body > header .logo {
-    font-size: 1.3rem !important;
-    flex: 0 0 auto !important;
-  }
-  body > header .tools {
-    flex: 1 1 auto !important;
-    width: auto !important;
-    gap: 4px !important;
-  }
-  body > header .tools .field {
-    height: 34px !important;
-    padding: 4px 8px !important;
-    font-size: .74rem !important;
-    border-radius: 8px !important;
-  }
-
-  /* Ẩn hoàn toàn tiêu đề đếm sách dài dòng, thay bằng chip nhỏ */
-  .count {
-    font-size: .68rem !important;
-    opacity: .7 !important;
-    flex: 0 1 auto !important;
-  }
-
-  /* Thanh bar (chuyển Gáy/Bìa + count) → nén còn 1 hàng 32px */
-  .bar {
-    margin: 0 0 2px !important;
-    min-height: 32px !important;
-  }
-  .seg button {
-    padding: 4px 8px !important;
-    font-size: .68rem !important;
-  }
-
-  /* Bộ lọc trạng thái: chỉ còn icon, cuộn ngang 28px */
-  .statusfilter {
-    margin: 0 0 4px !important;
-    padding-bottom: 0 !important;
-  }
-  .statusfilter button {
-    padding: 3px 8px !important;
-    font-size: .66rem !important;
-    border-radius: 999px !important;
-  }
-
-  /* Backup: gom thành 2 nút icon tròn nhỏ, float góc phải */
-  .storage-actions {
-    position: fixed !important;
-    right: 10px !important;
-    bottom: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
-    flex-direction: column !important;
-    gap: 6px !important;
-    margin: 0 !important;
-    z-index: 35 !important;
-    opacity: .92 !important;
-  }
-  .storage-actions .btn,
-  .storage-actions label.btn {
-    width: 36px !important;
-    height: 36px !important;
-    min-height: 36px !important;
-    padding: 0 !important;
-    border-radius: 50% !important;
-    font-size: 0 !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    box-shadow: 0 4px 12px rgba(0,0,0,.35) !important;
-  }
-  .storage-actions .btn::before,
-  .storage-actions label.btn::before {
-    font-size: 1rem !important;
-    line-height: 1 !important;
-  }
-  /* Icon: Xuất = ⬇ ; Phục hồi = ⬆ */
-  .storage-actions #exportBackup::before { content: "⬇"; }
-  .storage-actions label[for="importBackupFile"]::before { content: "⬆"; }
-
-  /* ===== B. KỆ SÁCH: SÁT MÉP, 2 CỘT RỘNG ===== */
-  #case .row.cover-row {
-    gap: 8px 6px !important;
-    padding: 4px 0 8px !important;
-  }
-  #case .row.cover-row .cover {
-    border-radius: 4px 6px 6px 4px !important;
-  }
-  #case .row.cover-row .cap {
-    min-height: 56px !important;
-    padding: 4px 1px 0 !important;
-  }
-  .cap b { font-size: .82rem !important; }
-  .cap span { font-size: .64rem !important; }
-  .cap em { font-size: .6rem !important; }
-  .cap .stat { margin-top: 1px !important; }
-  .cap .stat .pctv { font-size: .6rem !important; }
-  .badge { font-size: .56rem !important; padding: 0 5px !important; }
-
-  /* ===== C. CHI TIẾT SÁCH: ẢNH BÌA NHỎ + NÚT ICON ===== */
-  .detail .cover { width: 78px !important; }
-  .detail h2 { font-size: 1.15rem !important; }
-  .detail .by { font-size: .76rem !important; }
-  .detail .meta { font-size: .68rem !important; gap: 6px !important; }
-
-  .statusrow button {
-    padding: 3px 8px !important;
-    font-size: .66rem !important;
-  }
-  .progrow { font-size: .7rem !important; }
-  .progrow .numin { width: 56px !important; padding: 3px 5px !important; font-size: .7rem !important; }
-
-  /* Nút hành động chi tiết → chỉ icon */
-  #detailActions {
-    grid-template-columns: repeat(4, 1fr) !important;
-    gap: 6px !important;
-  }
-  #detailActions .btn,
-  #detailActions label.btn {
-    font-size: 0 !important;
-    padding: 6px 0 !important;
-    height: 40px !important;
-    min-height: 40px !important;
-    border-radius: 10px !important;
-    position: relative !important;
-  }
-  #detailActions .btn::before,
-  #detailActions label.btn::before {
-    font-size: 1.05rem !important;
-    line-height: 1 !important;
-    display: block !important;
-  }
-  /* Icon cho từng nút */
-  #detailActions #del::before { content: "🗑"; }
-  #detailActions label[for="attach"]::before { content: "📎"; }
-  #detailActions #edit::before { content: "✏️"; }
-  #detailActions #dnotes::before { content: "📝"; }
-  #detailActions #read::before { content: "▶️"; }
-
-  /* Nút Đọc + Sửa trải full hàng để dễ bấm */
-  #detailActions #read,
-  #detailActions #edit {
-    grid-column: span 2 !important;
-  }
-  #detailActions #read {
-    grid-column: 1 / -1 !important;
-    height: 44px !important;
-    font-size: .82rem !important;
-    background: var(--gold) !important;
-    color: var(--btnink) !important;
-  }
-  #detailActions #read::before { content: "▶  "; }
-
-  /* ===== D. TRÌNH ĐỌC EPUB: TOOLBAR TÀNG HÌNH + ICON ===== */
-  /* Mặc định ẩn toolbar */
-  #reader .rbar {
-    position: absolute !important;
-    top: env(safe-area-inset-top, 0px) !important;
-    left: 0 !important;
-    right: 0 !important;
-    z-index: 15 !important;
-    transform: translateY(-100%) !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
-    transition: transform .25s cubic-bezier(.22,1,.36,1), opacity .2s !important;
-    background: var(--rbg, #0b0f18) !important;
-    border-bottom: 1px solid rgba(128,128,128,.25) !important;
-    box-shadow: 0 6px 20px rgba(0,0,0,.4) !important;
-    padding: 4px 6px !important;
-    max-height: 44dvh !important;
-    overflow-y: auto !important;
-  }
-
-  /* Khi có class .rbar-open → hiện */
-  #reader.rbar-open .rbar {
-    transform: none !important;
-    opacity: 1 !important;
-    pointer-events: auto !important;
-  }
-
-  /* Vùng kích hoạt: dải mỏng 20px sát mép trên */
-  #reader .rbar-trigger {
-    position: absolute !important;
-    top: env(safe-area-inset-top, 0px) !important;
-    left: 0 !important;
-    right: 0 !important;
-    height: 20px !important;
-    z-index: 14 !important;
-    background: transparent !important;
-    pointer-events: auto !important;
-  }
-
-  /* Nút nổi nhỏ ở góc trên phải để bật/tắt toolbar */
-  #reader .rbar-toggle {
-    position: absolute !important;
-    top: calc(env(safe-area-inset-top, 0px) + 6px) !important;
-    right: 8px !important;
-    z-index: 16 !important;
-    width: 34px !important;
-    height: 34px !important;
-    border-radius: 50% !important;
-    background: rgba(0,0,0,.45) !important;
-    color: #fff !important;
-    border: 1px solid rgba(255,255,255,.3) !important;
-    font-size: 1rem !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    cursor: pointer !important;
-    backdrop-filter: blur(6px) !important;
-    opacity: .85 !important;
-  }
-  #reader.rbar-open .rbar-toggle {
-    opacity: 0 !important;
-    pointer-events: none !important;
-  }
-
-  /* Khi toolbar ẩn, vùng đọc chiếm toàn bộ */
-  #reader .rmain {
-    padding-top: 0 !important;
-  }
-
-  /* Nút trong toolbar: chỉ icon, cao 28px */
-  #reader .rbar .rb,
-  #reader .rbar .btn,
-  #reader .rbar .th,
-  #reader .rbar .hl-c {
-    min-width: 28px !important;
-    height: 28px !important;
-    padding: 0 5px !important;
-    font-size: .7rem !important;
-    border-radius: 6px !important;
-  }
-  #reader .rbar .rb.th { width: 18px !important; min-width: 18px !important; height: 18px !important; }
-  #reader .rbar .hl-c { width: 18px !important; height: 18px !important; min-width: 18px !important; }
-
-  #reader .rbar #rfont,
-  #reader .rbar #rlh,
-  #reader .rbar #rbm {
-    width: 62px !important;
-    max-width: 62px !important;
-    height: 28px !important;
-    font-size: .62rem !important;
-    padding: 2px 3px !important;
-  }
-  #reader .rbar .rtitle {
-    font-size: .72rem !important;
-    max-width: 30vw !important;
-  }
-
-  /* ===== E. CÁC NÚT CHỮ KHÁC → ICON ===== */
-  /* Chuyển chế độ đọc: bỏ chữ, để icon */
-  #rmode { font-size: 0 !important; }
-  #rmode::before { content: "↔"; font-size: 1rem !important; }
-  #reader.scrolled #rmode::before { content: "↕"; }
-
-  /* Nút Ghi chú trong reader: icon bút */
-  #rnote {
-    font-size: 0 !important;
-    min-width: 28px !important;
-    padding: 0 6px !important;
-  }
-  #rnote::before { content: "✏️"; font-size: .9rem !important; }
-
-  /* Nút Sổ tay: icon sách */
-  #rqopen {
-    font-size: 0 !important;
-    min-width: 28px !important;
-    padding: 0 6px !important;
-  }
-  #rqopen::before { content: "📖"; font-size: .9rem !important; }
-
-  /* Sửa review / Xóa review: icon */
-  #rvEdit, #rvSave, #rvCancel, #rvDel {
-    font-size: 0 !important;
-    min-width: 34px !important;
-    height: 34px !important;
-    padding: 0 !important;
-    border-radius: 8px !important;
-  }
-  #rvEdit::before { content: "✏️"; font-size: 1rem !important; }
-  #rvSave::before { content: "💾"; font-size: 1rem !important; }
-  #rvCancel::before { content: "✖"; font-size: 1rem !important; }
-  #rvDel::before { content: "🗑"; font-size: 1rem !important; }
-  #rvStart { font-size: 0 !important; height: 34px !important; min-width: 34px !important; padding: 0 !important; }
-  #rvStart::before { content: "📝"; font-size: 1rem !important; }
-
-  /* Nút thêm sách nổi: đã là icon + rồi, thu nhỏ 48px */
-  #nboardAdd {
-    width: 46px !important;
-    height: 46px !important;
-    bottom: calc(66px + env(safe-area-inset-bottom, 0px)) !important;
-    right: 12px !important;
-    font-size: 1.6rem !important;
-  }
-
-  /* ===== F. ẨN CÁC PHẦN THỪA TRONG STICKY/MODAL ===== */
-  .nboard-hint { display: none !important; }
-  .sn-grip { display: none !important; }
-  .sn-quote { max-height: 48px !important; }
-
-  /* Sổ tay trích dẫn: nút thêm ghi chú → icon */
-  #rdadd { font-size: 0 !important; height: 34px !important; padding: 0 !important; }
-  #rdadd::before { content: "＋"; font-size: 1.2rem !important; }
-
-  /* Journal: nút ghi nhật ký → icon */
-  #jadd { font-size: 0 !important; min-width: 40px !important; padding: 0 !important; height: 36px !important; }
-  #jadd::before { content: "＋"; font-size: 1.2rem !important; }
-
-  /* Nút đóng chung: nhỏ lại */
-  .overlay .glass .x { font-size: 1.3rem !important; top: 6px !important; right: 8px !important; }
+/* Thanh công cụ nổi (ẩn/hiện) + nút backup lên đây */
+#floatingBar {
+  position: fixed; right: 12px; bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 45; display: flex; flex-direction: column; gap: 6px; align-items: flex-end;
 }
+#floatingBar .ft-btn {
+  width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--gold);
+  background: var(--card, rgba(19,23,34,.9)); color: var(--gold-hi); font-size: 1rem;
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,.35); backdrop-filter: blur(8px);
+}
+#floatingBar .ft-btn.ft-main { background: var(--gold); color: var(--btnink, #120e07); font-size: 1.5rem; width: 46px; height: 46px; }
+#floatingBar .ft-group { display: flex; flex-direction: column; gap: 6px; transition: opacity .2s, transform .2s; }
+#floatingBar.collapsed .ft-group { opacity: 0; pointer-events: none; transform: translateY(10px) scale(.9); }
+#storageNotice + .storage-actions, .storage-actions { display: none !important; }
+
+/* Trình đọc kiểu Apple Books + ẩn/hiện toolbar */
+#reader .rbar {
+  position: absolute; top: env(safe-area-inset-top, 0px); left: 0; right: 0; z-index: 15;
+  background: rgba(250,246,238,.92) !important; backdrop-filter: blur(14px);
+  transform: translateY(-100%); opacity: 0; pointer-events: none;
+  transition: transform .24s cubic-bezier(.22,1,.36,1), opacity .18s;
+}
+#reader.rbar-open .rbar { transform: none; opacity: 1; pointer-events: auto; }
+#reader[data-th="night"] .rbar { background: rgba(14,18,26,.94) !important; }
+#reader .rbar-toggle {
+  position: absolute; top: calc(env(safe-area-inset-top, 0px) + 8px); right: 10px; z-index: 16;
+  width: 34px; height: 34px; border-radius: 50%; background: rgba(0,0,0,.4); color: #fff;
+  border: 1px solid rgba(255,255,255,.25); font-size: 1rem; cursor: pointer; backdrop-filter: blur(8px);
+}
+#reader.rbar-open .rbar-toggle { opacity: 0; pointer-events: none; }
+#reader .rfoot {
+  background: rgba(250,246,238,.94) !important; border-top: 1px solid rgba(140,120,90,.15);
+}
+#reader[data-th="night"] .rfoot { background: rgba(14,18,26,.94) !important; }
+  
 </style>
 <script>
 window.__bnookEpubReady=(function(){let pending;function loadOne(url,test){return new Promise((resolve,reject)=>{if(test())return resolve();const el=document.createElement('script');el.src=url;el.async=true;const timer=setTimeout(()=>{el.remove();reject(new Error('Timeout: '+url))},9000);el.onload=()=>{clearTimeout(timer);test()?resolve():(el.remove(),reject(new Error('Không khởi tạo được: '+url)))};el.onerror=()=>{clearTimeout(timer);el.remove();reject(new Error('Không tải được: '+url))};document.head.appendChild(el)})}async function tryList(urls,test,label){const errors=[];for(const url of urls){try{await loadOne(url,test);return}catch(e){errors.push(e.message)}}throw new Error(label+' không tải được. '+errors.join(' | '))}return function(){if(!pending)pending=(async()=>{await tryList(['https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js','https://unpkg.com/jszip@3.10.1/dist/jszip.min.js','https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js'],()=>typeof window.JSZip==='function','JSZip');await tryList(['https://cdn.jsdelivr.net/npm/epubjs@0.3.93/dist/epub.min.js','https://unpkg.com/epubjs@0.3.93/dist/epub.min.js','https://cdnjs.cloudflare.com/ajax/libs/epub.js/0.3.93/epub.min.js'],()=>typeof window.ePub==='function','epub.js');return true})().catch(err=>{pending=null;throw err});return pending}})();
@@ -2030,6 +1261,88 @@ $("#form").img.addEventListener("input",()=>{
   },500);
 });
 $("#coverRemove").onclick=()=>{imgData="";coverRemoved=true;coverUrlTouched=false;$("#form").img.value="";showCoverPreview("");setCoverStatus("Ảnh bìa sẽ được gỡ khi bấm Lưu.")};
+/* ===== TÙY CHỈNH GIAO DIỆN ĐIỆN THOẠI ===== */
+(function(){
+  // 1. Gom bộ lọc trạng thái + 2 nút Gáy/Bìa vào 1 dòng (#filterBar)
+  const sf = document.getElementById("sfilter");
+  const seg = document.querySelector(".seg");
+  if (sf && seg && !document.getElementById("filterBar")) {
+    const bar = document.createElement("div");
+    bar.id = "filterBar";
+    sf.parentNode.insertBefore(bar, sf);
+    bar.appendChild(sf);
+    bar.appendChild(seg);
+  }
+
+  // 2. Bỏ 2 nút Xuất/Nhập backup cũ khỏi trang, đưa lên thanh công cụ nổi
+  const oldBackup = document.querySelector(".storage-actions");
+  const oldExport = document.getElementById("exportBackup");
+  const oldImportFile = document.getElementById("importBackupFile");
+  if (oldExport && oldImportFile) {
+    const fb = document.createElement("div");
+    fb.id = "floatingBar";
+    fb.className = "collapsed";
+    fb.innerHTML = `
+      <div class="ft-group">
+        <button type="button" class="ft-btn" id="exportBackup" title="Xuất backup">⬇</button>
+        <button type="button" class="ft-btn" id="importBackupBtn" title="Phục hồi backup">⬆</button>
+      </div>
+      <button type="button" class="ft-btn ft-main" id="ftToggle" title="Mở/đóng thanh công cụ">＋</button>
+    `;
+    document.body.appendChild(fb);
+    if (oldBackup) oldBackup.style.display = "none";
+
+    // Gắn lại sự kiện cho nút backup mới
+    fb.querySelector("#exportBackup").onclick = () => oldExport.click();
+    const newImport = fb.querySelector("#importBackupBtn");
+    newImport.onclick = () => oldImportFile.click();
+
+    // Nút toggle đóng/mở nhóm nút
+    const tog = fb.querySelector("#ftToggle");
+    tog.onclick = () => {
+      fb.classList.toggle("collapsed");
+      tog.textContent = fb.classList.contains("collapsed") ? "＋" : "×";
+    };
+  }
+
+  // 3. Tàng hình toolbar trình đọc + nút ☰ + chạm mép trên để hiện
+  const reader = document.getElementById("reader");
+  const rbar = reader && reader.querySelector(".rbar");
+  if (reader && rbar && !document.getElementById("rbarToggle")) {
+    // Tạo vùng chạm mép trên
+    const trig = document.createElement("div");
+    trig.className = "rbar-trigger";
+    trig.style.cssText = "position:absolute;top:env(safe-area-inset-top,0px);left:0;right:0;height:24px;z-index:14;";
+    reader.insertBefore(trig, reader.firstChild);
+    trig.addEventListener("pointerdown", () => reader.classList.add("rbar-open"), {passive: true});
+
+    // Tạo nút ☰
+    const tog = document.createElement("button");
+    tog.id = "rbarToggle";
+    tog.className = "rbar-toggle";
+    tog.type = "button";
+    tog.textContent = "☰";
+    reader.appendChild(tog);
+    tog.onclick = () => reader.classList.toggle("rbar-open");
+
+    // Chạm vào vùng đọc thì ẩn toolbar
+    reader.addEventListener("pointerdown", e => {
+      if (!reader.classList.contains("rbar-open")) return;
+      if (e.target.closest(".rbar") || e.target.closest(".rbar-toggle")) return;
+      reader.classList.remove("rbar-open");
+    }, true);
+  }
+
+  // 4. Đặt data-th cho reader theo theme đang chọn
+  const applyTh = () => {
+    const r = document.getElementById("reader");
+    if (!r) return;
+    const cur = document.querySelector(".th.on");
+    if (cur && cur.dataset.th) r.dataset.th = cur.dataset.th;
+  };
+  document.querySelectorAll(".th").forEach(btn => btn.addEventListener("click", () => setTimeout(applyTh, 50)));
+  applyTh();
+})();
 </script>
 </body>
 </html>
