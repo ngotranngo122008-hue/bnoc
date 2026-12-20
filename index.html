@@ -1205,5 +1205,363 @@ $("#form").img.addEventListener("input",()=>{
 });
 $("#coverRemove").onclick=()=>{imgData="";coverRemoved=true;coverUrlTouched=false;$("#form").img.value="";showCoverPreview("");setCoverStatus("Ảnh bìa sẽ được gỡ khi bấm Lưu.")};
 </script>
+  <!-- ====== BẮT ĐẦU: SỬA GIAO DIỆN ĐIỆN THOẠI TOÀN DIỆN ====== -->
+<style>
+/* 1. Header: bnook to bên trái + kính lúp bên phải */
+header {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 8px 12px 8px 64px !important;
+  flex-wrap: nowrap !important;
+  min-height: 0 !important;
+}
+header .logo {
+  font-size: 1.9rem !important;
+  font-weight: 600 !important;
+  margin-right: 0 !important;
+  flex: 0 0 auto !important;
+  line-height: 1 !important;
+}
+header .tools {
+  flex: 1 1 auto !important;
+  width: auto !important;
+  margin-left: auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 6px !important;
+  flex-wrap: nowrap !important;
+}
+header .tools #q {
+  flex: 0 0 auto !important;
+  width: 38px !important;
+  height: 38px !important;
+  padding: 0 !important;
+  font-size: 0 !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  border: 1px solid var(--edge) !important;
+  color: transparent !important;
+  cursor: pointer !important;
+  position: relative !important;
+  transition: width .25s, border-radius .25s, padding .25s !important;
+}
+header .tools #q::before {
+  content: "🔍";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  color: var(--gold-hi);
+  pointer-events: none;
+}
+header .tools #q.open {
+  width: 190px !important;
+  padding: 6px 10px !important;
+  font-size: .8rem !important;
+  border-radius: 10px !important;
+  color: var(--ivory) !important;
+  text-align: left !important;
+}
+header .tools #q.open::before { display: none; }
+header .tools #g { display: none !important; }
+
+/* 2. Sidebar trượt từ trái (drawer) */
+aside.sidebar {
+  position: fixed !important;
+  top: 0 !important; left: 0 !important; bottom: 0 !important;
+  width: 260px !important;
+  max-width: 80vw !important;
+  height: 100vh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 6px !important;
+  padding: 20px 12px !important;
+  background: linear-gradient(180deg, var(--hdr), var(--bg2)) !important;
+  border-right: 1px solid var(--edge) !important;
+  box-shadow: 8px 0 30px rgba(0,0,0,.35) !important;
+  transform: translateX(-100%) !important;
+  transition: transform .28s cubic-bezier(.22,1,.36,1) !important;
+  z-index: 999 !important;
+  overflow-y: auto !important;
+  justify-content: flex-start !important;
+}
+aside.sidebar.open { transform: none !important; }
+aside.sidebar .side-label {
+  display: inline !important;
+  font-family: var(--serif) !important;
+  font-size: .98rem !important;
+  letter-spacing: .02em !important;
+  color: inherit !important;
+}
+aside.sidebar .side-item,
+aside.sidebar .side-add {
+  width: 100% !important;
+  height: 46px !important;
+  min-height: 46px !important;
+  padding: 0 12px !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  border-radius: 8px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+aside.sidebar .side-glyph { font-size: 1.3rem !important; width: 24px !important; text-align: center !important; }
+aside.sidebar .side-head,
+aside.sidebar .side-rule,
+aside.sidebar .side-foot,
+aside.sidebar .side-toggle,
+aside.sidebar .side-spacer,
+aside.sidebar #auditOpen { display: none !important; }
+
+#sidebarOpen {
+  position: fixed !important;
+  top: 10px !important; left: 10px !important;
+  z-index: 1001 !important;
+  width: 42px !important; height: 42px !important;
+  border-radius: 50% !important;
+  border: 1px solid var(--gold) !important;
+  background: var(--card, rgba(19,23,34,.92)) !important;
+  color: var(--gold-hi) !important;
+  font-size: 1.2rem !important;
+  cursor: pointer !important;
+  box-shadow: 0 4px 16px rgba(0,0,0,.35) !important;
+  display: flex !important; align-items: center !important; justify-content: center !important;
+}
+#sidebarOpen.open { display: none !important; }
+
+#sidebarOverlay {
+  position: fixed !important; inset: 0 !important;
+  background: rgba(0,0,0,.45) !important;
+  z-index: 998 !important;
+  display: none !important;
+}
+#sidebarOverlay.open { display: block !important; }
+
+#sidebarClose {
+  width: 34px !important; height: 34px !important;
+  border-radius: 50% !important;
+  border: 1px solid var(--edge) !important;
+  background: transparent !important;
+  color: var(--muted) !important;
+  font-size: 1.25rem !important;
+  cursor: pointer !important;
+  align-self: flex-end !important;
+  display: flex !important; align-items: center !important; justify-content: center !important;
+  margin-bottom: 4px !important;
+}
+
+/* 3. Mobile: kệ 2 cột khít màn, bộ lọc gọn, ẩn hàng backup cũ */
+@media (max-width: 768px) {
+  main { padding: 6px 10px calc(70px + env(safe-area-inset-bottom,0px)) !important; }
+  .home, .qcard, .frieze, .storage-actions { display: none !important; }
+  #case .row.cover-row {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 12px 10px !important;
+    padding: 4px 0 8px !important;
+  }
+  #case .row.cover-row .book { width: 100% !important; }
+  #case .row.cover-row .cover { width: 100% !important; aspect-ratio: 2/3 !important; }
+  .cap b { font-size: .85rem !important; }
+  .cap span { font-size: .66rem !important; }
+  #case.spines .row { min-height: 180px !important; padding: 10px 2px 14px !important; overflow-x: auto !important; }
+  .bk { --H: 180px !important; }
+  #filterBar { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; gap: 6px !important; margin: 2px 0 6px !important; padding-bottom: 2px !important; }
+  #filterBar .statusfilter button, #filterBar .seg button { padding: 5px 11px !important; font-size: .7rem !important; white-space: nowrap !important; }
+  #filterBar .seg { margin-left: 0 !important; }
+  .overlay { padding: 0 !important; align-items: flex-end !important; }
+  .overlay .glass { width: 100vw !important; max-width: 100vw !important; max-height: 90dvh !important; border-radius: 18px 18px 0 0 !important; padding: 14px 14px calc(18px + env(safe-area-inset-bottom,0px)) !important; }
+  .detail { display: flex !important; flex-direction: column !important; gap: 10px !important; }
+  .detail .cover { width: 96px !important; margin: 0 auto !important; }
+  .detail h2 { font-size: 1.25rem !important; text-align: center !important; }
+  .detail .by { text-align: center !important; font-size: .8rem !important; }
+  .detail .meta { justify-content: center !important; gap: 6px !important; font-size: .7rem !important; }
+  .statusrow { justify-content: center !important; }
+  #detailActions, .actions { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 7px !important; }
+  #detailActions .btn, .actions .btn { width: 100% !important; padding: 8px 6px !important; font-size: .76rem !important; }
+  #detailActions #edit, #detailActions #read { grid-column: 1 / -1 !important; }
+  #nstickyLayer { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; padding: 8px !important; }
+  .sn { width: 100% !important; }
+}
+
+/* 4. Trình đọc EPUB kiểu Apple Books + toolbar tàng hình */
+#reader .rbar {
+  position: absolute !important;
+  top: env(safe-area-inset-top, 0px) !important;
+  left: 0 !important; right: 0 !important;
+  z-index: 15 !important;
+  background: rgba(250,246,238,.94) !important;
+  backdrop-filter: blur(14px) !important;
+  transform: translateY(-100%) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: transform .24s cubic-bezier(.22,1,.36,1), opacity .18s !important;
+}
+#reader.rbar-open .rbar { transform: none !important; opacity: 1 !important; pointer-events: auto !important; }
+#reader[data-th="night"] .rbar { background: rgba(14,18,26,.94) !important; }
+#reader[data-th="gray"] .rbar { background: rgba(52,56,64,.94) !important; }
+#reader .rbar-toggle {
+  position: absolute !important;
+  top: calc(env(safe-area-inset-top, 0px) + 8px) !important;
+  right: 10px !important;
+  z-index: 16 !important;
+  width: 36px !important; height: 36px !important;
+  border-radius: 50% !important;
+  background: rgba(0,0,0,.42) !important;
+  color: #fff !important;
+  border: 1px solid rgba(255,255,255,.28) !important;
+  font-size: 1.05rem !important;
+  cursor: pointer !important;
+  backdrop-filter: blur(8px) !important;
+  display: flex !important; align-items: center !important; justify-content: center !important;
+}
+#reader.rbar-open .rbar-toggle { opacity: 0 !important; pointer-events: none !important; }
+#reader .rbar-trigger {
+  position: absolute !important;
+  top: env(safe-area-inset-top, 0px) !important;
+  left: 0 !important; right: 0 !important;
+  height: 24px !important;
+  z-index: 14 !important;
+  background: transparent !important;
+}
+#reader .rmain { padding: 0 !important; overflow: hidden !important; }
+#viewer { width: 100% !important; max-width: 100vw !important; overflow-x: hidden !important; }
+#reader .rnav { display: none !important; }
+#reader .rfoot { background: rgba(250,246,238,.94) !important; }
+#reader[data-th="night"] .rfoot { background: rgba(14,18,26,.94) !important; }
+#reader[data-th="gray"] .rfoot { background: rgba(52,56,64,.94) !important; }
+#reader .rdrawer { width: 100vw !important; z-index: 25 !important; }
+</style>
+
+<script>
+(function(){
+  // 1. Gom bộ lọc trạng thái + Gáy/Bìa vào 1 hàng
+  var sf = document.getElementById("sfilter");
+  var seg = document.querySelector(".seg");
+  if (sf && seg && !document.getElementById("filterBar")) {
+    var bar = document.createElement("div");
+    bar.id = "filterBar";
+    sf.parentNode.insertBefore(bar, sf);
+    bar.appendChild(sf);
+    bar.appendChild(seg);
+  }
+
+  // 2. Ẩn hàng backup cũ
+  var oldRow = document.querySelector(".storage-actions");
+  if (oldRow) oldRow.style.display = "none";
+
+  // 3. Sidebar trượt + nút mở/đóng + chữ + nút backup
+  var sidebar = document.querySelector("aside.sidebar");
+  if (sidebar && !document.getElementById("sidebarOpen")) {
+    var openBtn = document.createElement("button");
+    openBtn.id = "sidebarOpen";
+    openBtn.type = "button";
+    openBtn.setAttribute("aria-label", "Mở thanh công cụ");
+    openBtn.innerHTML = "☰";
+    document.body.appendChild(openBtn);
+
+    var overlay = document.createElement("div");
+    overlay.id = "sidebarOverlay";
+    document.body.appendChild(overlay);
+
+    var closeBtn = document.createElement("button");
+    closeBtn.id = "sidebarClose";
+    closeBtn.type = "button";
+    closeBtn.setAttribute("aria-label", "Đóng thanh công cụ");
+    closeBtn.innerHTML = "×";
+    sidebar.insertBefore(closeBtn, sidebar.firstChild);
+
+    function openSidebar(){ sidebar.classList.add("open"); overlay.classList.add("open"); openBtn.classList.add("open"); }
+    function closeSidebar(){ sidebar.classList.remove("open"); overlay.classList.remove("open"); openBtn.classList.remove("open"); }
+    openBtn.onclick = openSidebar;
+    closeBtn.onclick = closeSidebar;
+    overlay.onclick = closeSidebar;
+
+    var labels = { s:"Kệ sách", q:"Review", j:"Nhật ký đọc", n:"Ghi chú" };
+    sidebar.querySelectorAll(".tab").forEach(function(btn){
+      var t = btn.dataset.t;
+      if (labels[t] && !btn.querySelector(".side-label")) {
+        var sp = document.createElement("span"); sp.className = "side-label"; sp.textContent = labels[t]; btn.appendChild(sp);
+      }
+    });
+    ["bgOpen","theme","add"].forEach(function(id){
+      var el = sidebar.querySelector("#" + id);
+      if (el && !el.querySelector(".side-label")) {
+        var txt = id === "bgOpen" ? "Ảnh nền" : id === "theme" ? "Giao diện" : "Thêm sách";
+        var sp = document.createElement("span"); sp.className = "side-label"; sp.textContent = txt; el.appendChild(sp);
+      }
+    });
+
+    var oldExport = document.getElementById("exportBackup");
+    var oldImport = document.getElementById("importBackupFile");
+    if (oldExport && oldImport && !document.getElementById("sideExport")) {
+      var btnExp = document.createElement("button");
+      btnExp.id = "sideExport"; btnExp.type = "button"; btnExp.className = "side-item side-action";
+      btnExp.innerHTML = '<span class="side-glyph">⬇</span><span class="side-label">Xuất backup</span>';
+      btnExp.onclick = function(){ oldExport.click(); };
+
+      var btnImp = document.createElement("button");
+      btnImp.id = "sideImport"; btnImp.type = "button"; btnImp.className = "side-item side-action";
+      btnImp.innerHTML = '<span class="side-glyph">⬆</span><span class="side-label">Phục hồi backup</span>';
+      btnImp.onclick = function(){ oldImport.click(); };
+
+      var addBtn = sidebar.querySelector("#add");
+      if (addBtn) { sidebar.insertBefore(btnExp, addBtn); sidebar.insertBefore(btnImp, addBtn); }
+      else { sidebar.appendChild(btnExp); sidebar.appendChild(btnImp); }
+    }
+  }
+
+  // 4. Nút kính lúp cho ô tìm kiếm
+  var qInput = document.getElementById("q");
+  if (qInput && !qInput.dataset.lupBound) {
+    qInput.dataset.lupBound = "1";
+    qInput.type = "text";
+    qInput.onclick = function(){
+      if (!qInput.classList.contains("open")) {
+        qInput.classList.add("open");
+        setTimeout(function(){ qInput.focus(); }, 60);
+      }
+    };
+    qInput.addEventListener("blur", function(){
+      if (!qInput.value.trim()) qInput.classList.remove("open");
+    });
+  }
+
+  // 5. Toolbar đọc tàng hình + nút ☰
+  var reader = document.getElementById("reader");
+  if (reader && !document.getElementById("rbarToggle")) {
+    var tog = document.createElement("button");
+    tog.id = "rbarToggle";
+    tog.className = "rbar-toggle";
+    tog.type = "button";
+    tog.setAttribute("aria-label", "Hiện/ẩn thanh công cụ đọc");
+    tog.textContent = "☰";
+    reader.appendChild(tog);
+    tog.onclick = function(){ reader.classList.toggle("rbar-open"); };
+
+    var trig = document.createElement("div");
+    trig.className = "rbar-trigger";
+    reader.insertBefore(trig, reader.firstChild);
+    trig.addEventListener("pointerdown", function(){ reader.classList.add("rbar-open"); }, {passive:true});
+
+    reader.addEventListener("pointerdown", function(e){
+      if (!reader.classList.contains("rbar-open")) return;
+      if (e.target.closest(".rbar") || e.target.closest("#rbarToggle")) return;
+      reader.classList.remove("rbar-open");
+    }, true);
+
+    var obs = new MutationObserver(function(){
+      if (!reader.hidden) reader.classList.remove("rbar-open");
+    });
+    obs.observe(reader, {attributes:true, attributeFilter:["hidden"]});
+  }
+})();
+</script>
+<!-- ====== KẾT THÚC ====== -->
 </body>
 </html>
