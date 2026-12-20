@@ -1205,5 +1205,256 @@ $("#form").img.addEventListener("input",()=>{
 });
 $("#coverRemove").onclick=()=>{imgData="";coverRemoved=true;coverUrlTouched=false;$("#form").img.value="";showCoverPreview("");setCoverStatus("Ảnh bìa sẽ được gỡ khi bấm Lưu.")};
 </script>
+  <!-- ====== BẮT ĐẦU: GIAO DIỆN ĐIỆN THOẠI + SIDEBAR DRAWER + BACKUP + SEARCH LÚP ====== -->
+<style>
+/* 1. Header gọn: bnook to bên trái + icon kính lúp bên phải */
+header {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 10px 14px !important;
+  flex-wrap: nowrap !important;
+  min-height: 0 !important;
+}
+header .logo {
+  font-size: 2rem !important;
+  font-weight: 600 !important;
+  margin-right: 0 !important;
+  flex: 0 0 auto !important;
+  line-height: 1 !important;
+}
+header .tools {
+  flex: 1 1 auto !important;
+  width: auto !important;
+  margin-left: auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 8px !important;
+  flex-wrap: nowrap !important;
+}
+header .tools #q {
+  flex: 0 0 auto !important;
+  width: 40px !important;
+  height: 40px !important;
+  padding: 0 !important;
+  font-size: 0 !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  border: 1px solid var(--edge) !important;
+  color: transparent !important;
+  cursor: pointer !important;
+  position: relative !important;
+  transition: width .25s, border-radius .25s, padding .25s !important;
+}
+header .tools #q::before {
+  content: "🔍";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  color: var(--gold-hi);
+  pointer-events: none;
+}
+header .tools #q.open {
+  width: 200px !important;
+  padding: 6px 12px !important;
+  font-size: .82rem !important;
+  border-radius: 10px !important;
+  color: var(--ivory) !important;
+  text-align: left !important;
+}
+header .tools #q.open::before { display: none; }
+header .tools #g { display: none !important; }
+
+@media (max-width: 768px) {
+  header .logo { font-size: 1.7rem !important; }
+  header .tools #q.open { width: 150px !important; }
+}
+
+/* 2. Sidebar trượt từ trái (mở/đóng được) */
+aside.sidebar {
+  position: fixed !important;
+  top: 0 !important; left: 0 !important; bottom: 0 !important;
+  width: 260px !important;
+  max-width: 80vw !important;
+  height: 100vh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  padding: 20px 14px !important;
+  background: linear-gradient(180deg, var(--hdr), var(--bg2)) !important;
+  border-right: 1px solid var(--edge) !important;
+  box-shadow: 8px 0 30px rgba(0,0,0,.3) !important;
+  transform: translateX(-100%) !important;
+  transition: transform .3s cubic-bezier(.22,1,.36,1) !important;
+  z-index: 999 !important;
+  overflow-y: auto !important;
+  justify-content: flex-start !important;
+}
+aside.sidebar.open { transform: none !important; }
+aside.sidebar .side-label {
+  display: inline !important;
+  font-family: var(--serif) !important;
+  font-size: 1rem !important;
+  color: inherit !important;
+}
+aside.sidebar .side-item,
+aside.sidebar .side-add {
+  width: 100% !important;
+  height: 46px !important;
+  min-height: 46px !important;
+  padding: 0 12px !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  border-radius: 8px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+aside.sidebar .side-glyph { font-size: 1.35rem !important; width: 24px !important; text-align: center !important; }
+aside.sidebar .side-head,
+aside.sidebar .side-rule,
+aside.sidebar .side-foot,
+aside.sidebar .side-toggle,
+aside.sidebar .side-spacer,
+aside.sidebar #auditOpen { display: none !important; }
+
+#sidebarOpen {
+  position: fixed !important;
+  top: 12px !important; left: 12px !important;
+  z-index: 1001 !important;
+  width: 42px !important; height: 42px !important;
+  border-radius: 50% !important;
+  border: 1px solid var(--gold) !important;
+  background: var(--card, rgba(19,23,34,.92)) !important;
+  color: var(--gold-hi) !important;
+  font-size: 1.2rem !important;
+  cursor: pointer !important;
+  box-shadow: 0 4px 16px rgba(0,0,0,.35) !important;
+  display: flex !important; align-items: center !important; justify-content: center !important;
+}
+#sidebarOpen.open { display: none !important; }
+
+#sidebarOverlay {
+  position: fixed !important; inset: 0 !important;
+  background: rgba(0,0,0,.45) !important;
+  z-index: 998 !important;
+  display: none !important;
+}
+#sidebarOverlay.open { display: block !important; }
+
+#sidebarClose {
+  width: 36px !important; height: 36px !important;
+  border-radius: 50% !important;
+  border: 1px solid var(--edge) !important;
+  background: transparent !important;
+  color: var(--muted) !important;
+  font-size: 1.3rem !important;
+  cursor: pointer !important;
+  align-self: flex-end !important;
+  display: flex !important; align-items: center !important; justify-content: center !important;
+}
+
+@media (max-width: 768px) {
+  header { padding-left: 64px !important; }
+  main { padding-left: 10px !important; padding-right: 10px !important; padding-bottom: calc(74px + env(safe-area-inset-bottom,0px)) !important; }
+  #filterBar { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; gap: 6px !important; margin: 4px 0 8px !important; }
+  #filterBar .statusfilter button, #filterBar .seg button { padding: 5px 12px !important; font-size: .72rem !important; white-space: nowrap !important; }
+  .storage-actions { display: none !important; }
+}
+</style>
+
+<script>
+(function(){
+  // Ẩn hàng nút backup cũ trong main
+  var oldRow = document.querySelector(".storage-actions");
+  if (oldRow) oldRow.style.display = "none";
+
+  var sidebar = document.querySelector("aside.sidebar");
+  if (sidebar && !document.getElementById("sidebarOpen")) {
+    // Nút mở ☰
+    var openBtn = document.createElement("button");
+    openBtn.id = "sidebarOpen";
+    openBtn.type = "button";
+    openBtn.setAttribute("aria-label", "Mở thanh công cụ");
+    openBtn.innerHTML = "☰";
+    document.body.appendChild(openBtn);
+
+    // Lớp phủ đen
+    var overlay = document.createElement("div");
+    overlay.id = "sidebarOverlay";
+    document.body.appendChild(overlay);
+
+    // Nút đóng ×
+    var closeBtn = document.createElement("button");
+    closeBtn.id = "sidebarClose";
+    closeBtn.type = "button";
+    closeBtn.setAttribute("aria-label", "Đóng thanh công cụ");
+    closeBtn.innerHTML = "×";
+    sidebar.insertBefore(closeBtn, sidebar.firstChild);
+
+    function openSidebar(){ sidebar.classList.add("open"); overlay.classList.add("open"); openBtn.classList.add("open"); }
+    function closeSidebar(){ sidebar.classList.remove("open"); overlay.classList.remove("open"); openBtn.classList.remove("open"); }
+    openBtn.onclick = openSidebar;
+    closeBtn.onclick = closeSidebar;
+    overlay.onclick = closeSidebar;
+
+    // Thêm chữ cho các nút
+    var labels = { s:"Kệ sách", q:"Review", j:"Nhật ký đọc", n:"Ghi chú" };
+    sidebar.querySelectorAll(".tab").forEach(function(btn){
+      var t = btn.dataset.t;
+      if (labels[t] && !btn.querySelector(".side-label")) {
+        var sp = document.createElement("span"); sp.className = "side-label"; sp.textContent = labels[t]; btn.appendChild(sp);
+      }
+    });
+    ["bgOpen","theme","add"].forEach(function(id){
+      var el = sidebar.querySelector("#" + id);
+      if (el && !el.querySelector(".side-label")) {
+        var txt = id === "bgOpen" ? "Ảnh nền" : id === "theme" ? "Giao diện" : "Thêm sách";
+        var sp = document.createElement("span"); sp.className = "side-label"; sp.textContent = txt; el.appendChild(sp);
+      }
+    });
+
+    // Thêm 2 nút Xuất / Nhập Backup vào sidebar
+    var oldExport = document.getElementById("exportBackup");
+    var oldImport = document.getElementById("importBackupFile");
+    if (oldExport && oldImport && !document.getElementById("sideExport")) {
+      var btnExp = document.createElement("button");
+      btnExp.id = "sideExport"; btnExp.type = "button"; btnExp.className = "side-item side-action";
+      btnExp.innerHTML = '<span class="side-glyph">⬇</span><span class="side-label">Xuất backup</span>';
+      btnExp.onclick = function(){ oldExport.click(); };
+
+      var btnImp = document.createElement("button");
+      btnImp.id = "sideImport"; btnImp.type = "button"; btnImp.className = "side-item side-action";
+      btnImp.innerHTML = '<span class="side-glyph">⬆</span><span class="side-label">Phục hồi backup</span>';
+      btnImp.onclick = function(){ oldImport.click(); };
+
+      var addBtn = sidebar.querySelector("#add");
+      if (addBtn) { sidebar.insertBefore(btnExp, addBtn); sidebar.insertBefore(btnImp, addBtn); }
+      else { sidebar.appendChild(btnExp); sidebar.appendChild(btnImp); }
+    }
+  }
+
+  // Ô tìm kiếm thu gọn thành icon kính lúp
+  var qInput = document.getElementById("q");
+  if (qInput && !qInput.dataset.lupBound) {
+    qInput.dataset.lupBound = "1";
+    qInput.type = "text";
+    qInput.onclick = function(){
+      if (!qInput.classList.contains("open")) {
+        qInput.classList.add("open");
+        setTimeout(function(){ qInput.focus(); }, 60);
+      }
+    };
+    qInput.addEventListener("blur", function(){
+      if (!qInput.value.trim()) qInput.classList.remove("open");
+    });
+  }
+})();
+</script>
+<!-- ====== KẾT THÚC ====== -->
 </body>
 </html>
